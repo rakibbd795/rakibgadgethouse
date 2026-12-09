@@ -104,7 +104,6 @@
                     <span id="orders-badge-count" class="px-1.5 py-0.5 text-[11px] font-extrabold rounded-full bg-emerald-500 text-slate-950">0</span>
                 </button>
 
-                <!-- Admin Mode Toggle (PIN Protected: 1234) -->
                 <button id="admin-toggle-btn" onclick="handleAdminButtonClick()" class="flex items-center gap-2 px-3 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-slate-900 hover:bg-slate-800 text-slate-300 border border-slate-700/80 transition-all">
                     <i data-lucide="lock" id="admin-icon" class="w-4 h-4 text-slate-400"></i>
                     <span class="font-bangla hidden sm:inline" id="admin-label">এডমিন লগইন</span>
@@ -700,9 +699,9 @@
                 <i data-lucide="key-round" class="w-6 h-6"></i>
             </div>
             <h3 class="text-lg font-bold text-white text-center font-bangla">এডমিন প্যানেল লগইন</h3>
-            <p class="text-xs text-slate-400 text-center mt-1 font-bangla">প্রোডাক্ট আপলোড, ম্যাপ সেটিংস বা অর্ডার দেখতে পিন দিন (PIN: <span class="text-cyan-400 font-bold">1234</span>)</p>
+            <p class="text-xs text-slate-400 text-center mt-1 font-bangla">প্রোডাক্ট আপলোড, ম্যাপ সেটিংস বা অর্ডার দেখতে পিন দিন</p>
             <form onsubmit="verifyAdminPin(event)" class="mt-4 space-y-4">
-                <input type="password" id="admin-pin-input" maxlength="8" required placeholder="****" class="w-full px-4 py-3 rounded-xl bg-slate-950 border border-slate-800 text-center text-lg tracking-widest text-white focus:outline-none focus:border-cyan-500">
+                <input type="password" id="admin-pin-input" maxlength="12" required placeholder="****" class="w-full px-4 py-3 rounded-xl bg-slate-950 border border-slate-800 text-center text-lg tracking-widest text-white focus:outline-none focus:border-cyan-500">
                 <div class="grid grid-cols-2 gap-3">
                     <button type="button" onclick="closeAdminPinModal()" class="py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-sm font-semibold text-slate-300 font-bangla">বাতিল</button>
                     <button type="submit" class="py-2.5 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-sm font-bold text-slate-950 font-bangla">প্রবেশ করুন</button>
@@ -891,7 +890,7 @@
         const PAYMENT_NUMBER = '01798903328';
         const SHOP_ADDRESS = 'RH Plaza, Bangabandhu Road, Thakurgaon (Adjacent to Islam Plaza)';
         const DEFAULT_MAPS_URL = 'https://www.google.com/maps/search/?api=1&query=RH+Plaza%2C+Bangabandhu+Road%2C+Thakurgaon';
-        const ADMIN_PIN = '1234';
+        const ADMIN_PIN = 'Rakib9890@#';
 
         // Local fallback storage keys
         const LS_PRODUCTS_KEY = 'rgh_products_v2';
@@ -1683,7 +1682,7 @@
                 updateAdminUIState();
                 showToast('এডমিন মোড চালু হয়েছে!', 'success');
             } else {
-                showToast('ভুল পিন দিয়েছেন! সঠিক পিন: 1234', 'error');
+                showToast('ভুল পিন দিয়েছেন!', 'error');
             }
         };
 
