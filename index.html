@@ -1,0 +1,2134 @@
+<!DOCTYPE html>
+<html lang="bn" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rakib Gadget House (RGH) | Stickers, Skins & Gadgets - Thakurgaon</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Hind Siliguri & Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', '"Hind Siliguri"', 'sans-serif'],
+                        bangla: ['"Hind Siliguri"', 'sans-serif'],
+                    },
+                    colors: {
+                        slate: {
+                            850: '#151e2e',
+                            900: '#0f172a',
+                            950: '#090d16',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Hide scrollbar on horizontal category strip while keeping scroll usable */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+</head>
+<body class="bg-slate-950 text-slate-100 font-sans antialiased selection:bg-cyan-500 selection:text-slate-950 min-h-screen flex flex-col">
+
+    <!-- Toast Notification Container -->
+    <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none max-w-[90vw]"></div>
+
+    <!-- Top Contact & Live Cloud Status Strip -->
+    <div class="bg-gradient-to-r from-cyan-950/90 via-slate-900 to-amber-950/70 border-b border-slate-800/80 text-xs py-2 px-4">
+        <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2 text-slate-300">
+            <div class="flex items-center gap-2 min-w-0">
+                <i data-lucide="map-pin" class="w-3.5 h-3.5 text-cyan-400 shrink-0"></i>
+                <span class="truncate">RH Plaza, Bangabandhu Road, Thakurgaon (Adjacent to Islam Plaza)</span>
+            </div>
+            <div class="flex items-center gap-3 sm:gap-4">
+                <span id="cloud-status-badge" class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-slate-900/90 border border-slate-700/80 text-[11px] font-bangla">
+                    <span class="w-2 h-2 rounded-full bg-amber-400 animate-pulse" id="cloud-status-dot"></span>
+                    <span id="cloud-status-text">ক্লাউড সংযোগ হচ্ছে...</span>
+                </span>
+                <a href="tel:01344151460" class="flex items-center gap-1 hover:text-cyan-400 transition-colors font-semibold">
+                    <i data-lucide="phone" class="w-3.5 h-3.5 text-amber-400"></i>
+                    <span>01344151460</span>
+                </a>
+                <a href="https://wa.me/8801344151460" target="_blank" rel="noopener noreferrer" class="flex items-center gap-1 text-emerald-400 hover:text-emerald-300 transition-colors font-semibold">
+                    <i data-lucide="message-circle" class="w-3.5 h-3.5"></i>
+                    <span>WhatsApp</span>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Sticky Header -->
+    <header class="sticky top-0 z-40 bg-slate-950/90 backdrop-blur-xl border-b border-slate-800/80">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5 flex flex-wrap items-center justify-between gap-3">
+            <!-- Brand Logo -->
+            <div class="flex items-center gap-3 cursor-pointer" onclick="resetFilters()">
+                <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-cyan-400 via-cyan-500 to-blue-600 flex items-center justify-center shadow-lg shadow-cyan-500/25 border border-cyan-300/30 shrink-0">
+                    <span class="font-extrabold text-slate-950 text-base tracking-tighter">RGH</span>
+                </div>
+                <div>
+                    <h1 class="text-lg sm:text-xl font-extrabold tracking-tight text-white leading-none">
+                        Rakib Gadget House (RGH)
+                    </h1>
+                    <p class="text-xs text-cyan-400 font-bangla mt-1">মোবাইল স্কিন, ল্যাপটপ স্কিন, স্টিকার ও গ্যাজেট শপ</p>
+                </div>
+            </div>
+
+            <!-- Header Action Controls -->
+            <div class="flex items-center gap-2 sm:gap-2.5">
+                <!-- Shopping Cart Button -->
+                <button onclick="openCartDrawer()" class="relative flex items-center gap-2 px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-slate-900 hover:bg-slate-800 text-white border border-slate-700/80 transition-all active:scale-95">
+                    <i data-lucide="shopping-cart" class="w-4 h-4 text-cyan-400"></i>
+                    <span class="font-bangla hidden sm:inline">কার্ট</span>
+                    <span id="cart-badge-count" class="px-1.5 py-0.5 text-[11px] font-extrabold rounded-full bg-amber-400 text-slate-950 min-w-[20px] text-center">0</span>
+                </button>
+
+                <!-- Admin Orders Button (Visible when Admin Mode ON) -->
+                <button id="admin-orders-btn" onclick="openOrdersModal()" class="hidden relative items-center gap-1.5 px-3 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-emerald-600/20 hover:bg-emerald-600/30 text-emerald-300 border border-emerald-500/40 transition-all">
+                    <i data-lucide="clipboard-list" class="w-4 h-4"></i>
+                    <span class="font-bangla hidden md:inline">অর্ডারসমূহ</span>
+                    <span id="orders-badge-count" class="px-1.5 py-0.5 text-[11px] font-extrabold rounded-full bg-emerald-500 text-slate-950">0</span>
+                </button>
+
+                <!-- Admin Mode Toggle (PIN Protected: 1234) -->
+                <button id="admin-toggle-btn" onclick="handleAdminButtonClick()" class="flex items-center gap-2 px-3 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-slate-900 hover:bg-slate-800 text-slate-300 border border-slate-700/80 transition-all">
+                    <i data-lucide="lock" id="admin-icon" class="w-4 h-4 text-slate-400"></i>
+                    <span class="font-bangla hidden sm:inline" id="admin-label">এডমিন লগইন</span>
+                    <span class="font-bangla sm:hidden" id="admin-label-mobile">এডমিন</span>
+                </button>
+
+                <!-- Upload / Add New Product Button (Visible when Admin Mode ON) -->
+                <button id="admin-upload-btn" onclick="openProductModal()" class="hidden items-center gap-2 px-3.5 sm:px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-slate-950 shadow-lg shadow-cyan-500/25 transition-all active:scale-95">
+                    <i data-lucide="plus-circle" class="w-4 h-4"></i>
+                    <span class="font-bangla">নতুন আপলোড</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Admin Control Bar (Visible only when Admin Mode is ON) -->
+        <div id="admin-toolbar" class="hidden bg-amber-500/10 border-t border-amber-500/25 px-4 py-2.5">
+            <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-3 text-xs">
+                <div class="flex items-center gap-2 text-amber-300 font-bangla">
+                    <i data-lucide="shield-check" class="w-4 h-4 shrink-0 text-amber-400"></i>
+                    <span>এডমিন মোড চালু আছে: প্রোডাক্ট আপলোড, এডিট, ডিলিট, ম্যাপ সেটিংস, অর্ডার ও JSON ব্যাকআপ পরিচালনা করুন।</span>
+                </div>
+                <div class="flex flex-wrap items-center gap-2">
+                    <button onclick="openProductModal()" class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-bold transition-colors font-bangla">
+                        <i data-lucide="image-plus" class="w-3.5 h-3.5"></i>
+                        <span>ছবি আপলোড</span>
+                    </button>
+                    <button onclick="openMapSettingsModal()" class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 text-cyan-300 border border-slate-700 transition-colors font-bangla">
+                        <i data-lucide="map" class="w-3.5 h-3.5"></i>
+                        <span>Google Maps সেটিংস</span>
+                    </button>
+                    <button onclick="openOrdersModal()" class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 text-emerald-400 border border-slate-700 transition-colors font-bangla">
+                        <i data-lucide="shopping-bag" class="w-3.5 h-3.5"></i>
+                        <span>অর্ডার দেখুন</span>
+                    </button>
+                    <button onclick="exportBackupJson()" class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 text-amber-300 border border-slate-700 transition-colors font-bangla">
+                        <i data-lucide="download" class="w-3.5 h-3.5"></i>
+                        <span>Export JSON</span>
+                    </button>
+                    <label class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 text-purple-300 border border-slate-700 transition-colors font-bangla cursor-pointer">
+                        <i data-lucide="upload" class="w-3.5 h-3.5"></i>
+                        <span>Import JSON</span>
+                        <input type="file" id="import-json-input" accept=".json,application/json" class="hidden" onchange="importBackupJson(event)">
+                    </label>
+                    <button onclick="logoutAdmin()" class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-rose-950/70 hover:bg-rose-900 text-rose-300 border border-rose-800/60 transition-colors font-bangla">
+                        <i data-lucide="log-out" class="w-3.5 h-3.5"></i>
+                        <span>লক করুন</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
+
+        <!-- Hero Banner -->
+        <section class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-slate-900 via-slate-900 to-cyan-950/60 border border-slate-800/90 p-6 sm:p-8 mb-8 shadow-2xl">
+            <div class="absolute -top-24 -right-24 w-72 h-72 bg-cyan-500/15 rounded-full blur-3xl pointer-events-none"></div>
+            <div class="absolute -bottom-24 -left-24 w-72 h-72 bg-amber-500/10 rounded-full blur-3xl pointer-events-none"></div>
+
+            <div class="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+                <div class="max-w-2xl">
+                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cyan-500/10 border border-cyan-500/20 text-cyan-400 text-xs font-semibold mb-3">
+                        <span class="w-2 h-2 rounded-full bg-cyan-400 animate-pulse"></span>
+                        <span>RAKIB GADGET HOUSE (RGH) • THAKURGAON</span>
+                    </div>
+                    <h2 class="text-2xl sm:text-4xl font-extrabold text-white tracking-tight leading-tight font-bangla">
+                        আপনার ডিভাইসকে দিন <span class="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-amber-300">নতুন ও প্রিমিয়াম লুক!</span>
+                    </h2>
+                    <p class="text-slate-300 text-sm sm:text-base mt-2.5 font-bangla leading-relaxed">
+                        সব মডেলের মোবাইলের 3M টেক্সচার্ড স্কিন, ল্যাপটপ স্কিন, ওয়াটারপ্রুফ কাস্টম স্টিকার এবং অরিজিনাল মোবাইল এক্সেসরিজ—এখনই অনলাইনে অর্ডার করুন বা ঠাকুরগাঁওয়ের শোরুমে ভিজিট করুন।
+                    </p>
+                    <!-- Accepted Payment Badges -->
+                    <div class="mt-4 flex flex-wrap items-center gap-2 text-xs font-bangla">
+                        <span class="text-slate-400">পেমেন্ট সুবিধা:</span>
+                        <span class="px-2.5 py-1 rounded-lg bg-pink-600/20 text-pink-300 border border-pink-500/30 font-bold">bKash (বিকাশ)</span>
+                        <span class="px-2.5 py-1 rounded-lg bg-orange-600/20 text-orange-300 border border-orange-500/30 font-bold">Nagad (নগদ)</span>
+                        <span class="px-2.5 py-1 rounded-lg bg-blue-600/20 text-blue-300 border border-blue-500/30 font-bold">Upay (উপায়)</span>
+                        <span class="px-2.5 py-1 rounded-lg bg-emerald-600/20 text-emerald-300 border border-emerald-500/30 font-bold">Cash on Delivery</span>
+                    </div>
+                </div>
+
+                <!-- Quick Stats -->
+                <div class="grid grid-cols-2 gap-3 shrink-0">
+                    <div class="bg-slate-950/75 border border-slate-800/80 rounded-2xl p-4 backdrop-blur-sm">
+                        <div class="text-cyan-400 font-extrabold text-xl sm:text-2xl" id="stat-total-items">0</div>
+                        <div class="text-xs text-slate-400 font-bangla mt-0.5">লাইভ কালেকশন</div>
+                    </div>
+                    <div class="bg-slate-950/75 border border-slate-800/80 rounded-2xl p-4 backdrop-blur-sm">
+                        <div class="text-amber-400 font-extrabold text-xl sm:text-2xl">৳৫০ / ৳১১০</div>
+                        <div class="text-xs text-slate-400 font-bangla mt-0.5">ঠাকুরগাঁও / সারাদেশে ডেলিভারি</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Search, Category Tabs & Finish Filter Bar -->
+        <section class="space-y-4 mb-8">
+            <!-- Category Tabs ("All", "Mobile Skins", "Laptop Skins", "Custom Stickers", "Gadgets & Accessories") -->
+            <div class="flex items-center gap-2 overflow-x-auto pb-2 no-scrollbar" id="category-tabs">
+                <button onclick="setCategory('All')" data-cat="All" class="cat-btn active shrink-0 px-4 py-2.5 rounded-2xl text-sm font-bold transition-all bg-cyan-500 text-slate-950 shadow-md shadow-cyan-500/20 font-bangla">
+                    সব (All)
+                </button>
+                <button onclick="setCategory('Mobile Skins')" data-cat="Mobile Skins" class="cat-btn shrink-0 px-4 py-2.5 rounded-2xl text-sm font-semibold transition-all bg-slate-900 text-slate-300 hover:bg-slate-800 border border-slate-800 font-bangla">
+                    📱 মোবাইল স্কিন (Mobile Skins)
+                </button>
+                <button onclick="setCategory('Laptop Skins')" data-cat="Laptop Skins" class="cat-btn shrink-0 px-4 py-2.5 rounded-2xl text-sm font-semibold transition-all bg-slate-900 text-slate-300 hover:bg-slate-800 border border-slate-800 font-bangla">
+                    💻 ল্যাপটপ স্কিন (Laptop Skins)
+                </button>
+                <button onclick="setCategory('Custom Stickers')" data-cat="Custom Stickers" class="cat-btn shrink-0 px-4 py-2.5 rounded-2xl text-sm font-semibold transition-all bg-slate-900 text-slate-300 hover:bg-slate-800 border border-slate-800 font-bangla">
+                    🎨 কাস্টম স্টিকার (Custom Stickers)
+                </button>
+                <button onclick="setCategory('Gadgets & Accessories')" data-cat="Gadgets & Accessories" class="cat-btn shrink-0 px-4 py-2.5 rounded-2xl text-sm font-semibold transition-all bg-slate-900 text-slate-300 hover:bg-slate-800 border border-slate-800 font-bangla">
+                    🎧 গ্যাজেট ও এক্সেসরিজ (Gadgets & Accessories)
+                </button>
+            </div>
+
+            <!-- Search & Material Filter Row -->
+            <div class="flex flex-col sm:flex-row gap-3">
+                <div class="relative flex-1">
+                    <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-4 top-1/2 -translate-y-1/2"></i>
+                    <input type="text" id="search-input" oninput="renderCatalog()" placeholder="স্টিকার, মোবাইল স্কিন, ল্যাপটপ স্কিন বা এক্সেসরিজ খুঁজুন..." class="w-full pl-11 pr-10 py-3 rounded-2xl bg-slate-900/90 border border-slate-800 text-sm text-white placeholder-slate-400 focus:outline-none focus:border-cyan-500 focus:ring-1 focus:ring-cyan-500 transition-all font-bangla">
+                    <button id="clear-search-btn" onclick="clearSearch()" class="hidden absolute right-3.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-white">
+                        <i data-lucide="x" class="w-4 h-4"></i>
+                    </button>
+                </div>
+
+                <div class="sm:w-64">
+                    <select id="finish-filter" onchange="renderCatalog()" class="w-full px-4 py-3 rounded-2xl bg-slate-900/90 border border-slate-800 text-sm text-slate-200 focus:outline-none focus:border-cyan-500 transition-all font-bangla">
+                        <option value="all">সব ফিনিশ / ম্যাটেরিয়াল (All)</option>
+                        <option value="3M Textured">3M Textured (থ্রি-এম টেক্সচার্ড)</option>
+                        <option value="Matte">Matte Finish (ম্যাট ফিনিশ)</option>
+                        <option value="Glossy">Glossy / HD Print (গ্লসি)</option>
+                        <option value="Waterproof Vinyl">Waterproof Vinyl (ওয়াটারপ্রুফ)</option>
+                        <option value="Original Accessory">Original Gadget / Accessory</option>
+                    </select>
+                </div>
+            </div>
+        </section>
+
+        <!-- Product Grid -->
+        <section class="mb-12">
+            <div class="flex items-center justify-between mb-4">
+                <h3 class="text-base sm:text-lg font-bold text-white font-bangla flex items-center gap-2">
+                    <span id="current-category-title">সব কালেকশন (All)</span>
+                    <span id="visible-count-badge" class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-slate-800 text-cyan-400">0</span>
+                </h3>
+            </div>
+
+            <!-- Loading Skeleton -->
+            <div id="loading-skeleton" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">
+                <div class="bg-slate-900/70 border border-slate-800 rounded-3xl h-80 animate-pulse"></div>
+                <div class="bg-slate-900/70 border border-slate-800 rounded-3xl h-80 animate-pulse"></div>
+                <div class="bg-slate-900/70 border border-slate-800 rounded-3xl h-80 animate-pulse hidden sm:block"></div>
+                <div class="bg-slate-900/70 border border-slate-800 rounded-3xl h-80 animate-pulse hidden lg:block"></div>
+            </div>
+
+            <!-- Grid Container -->
+            <div id="product-grid" class="hidden grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5"></div>
+
+            <!-- Empty State -->
+            <div id="empty-state" class="hidden text-center py-16 px-4 rounded-3xl bg-slate-900/50 border border-slate-800/80">
+                <div class="w-16 h-16 rounded-2xl bg-slate-800/80 text-slate-400 flex items-center justify-center mx-auto mb-4">
+                    <i data-lucide="package-search" class="w-8 h-8"></i>
+                </div>
+                <h4 class="text-lg font-bold text-white font-bangla">কোনো প্রোডাক্ট পাওয়া যায়নি</h4>
+                <p class="text-sm text-slate-400 mt-1 max-w-md mx-auto font-bangla">
+                    আপনার সার্চ বা ফিল্টার পরিবর্তন করে আবার চেষ্টা করুন।
+                </p>
+                <div class="mt-5">
+                    <button onclick="resetFilters()" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-sm font-medium text-white transition-colors font-bangla">
+                        ফিল্টার রিসেট করুন
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Shop Location & Google Maps Section -->
+        <section id="shop-location-section" class="rounded-3xl bg-gradient-to-br from-slate-900 via-slate-900 to-slate-950 border border-slate-800/90 p-6 sm:p-8 shadow-2xl">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+                <div class="lg:col-span-6 space-y-4">
+                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cyan-500/10 border border-cyan-500/20 text-cyan-400 text-xs font-semibold">
+                        <i data-lucide="map-pin" class="w-3.5 h-3.5"></i>
+                        <span>OUR SHOP LOCATION • THAKURGAON</span>
+                    </div>
+
+                    <h3 class="text-xl sm:text-2xl font-extrabold text-white font-bangla">
+                        আমাদের শোরুমে সরাসরি আসুন
+                    </h3>
+
+                    <div class="p-4 rounded-2xl bg-slate-950/85 border border-slate-800 space-y-2">
+                        <p class="text-xs text-slate-400 font-bangla">দোকানের ঠিকানা (Shop Address):</p>
+                        <p class="text-base sm:text-lg font-bold text-white leading-snug">
+                            RH Plaza, Bangabandhu Road, Thakurgaon (Adjacent to Islam Plaza)
+                        </p>
+                        <p class="text-xs text-cyan-300 font-bangla">
+                            ইসলাম প্লাজার ঠিক পাশেই অবস্থিত • মোবাইল স্কিন, ল্যাপটপ স্কিন, স্টিকার ও এক্সেসরিজ কালেকশন
+                        </p>
+                    </div>
+
+                    <div class="flex flex-wrap items-center gap-3 pt-1">
+                        <a id="open-google-maps-btn" href="https://www.google.com/maps/search/?api=1&query=RH+Plaza%2C+Bangabandhu+Road%2C+Thakurgaon" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-3 rounded-2xl bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-slate-950 font-extrabold text-xs sm:text-sm shadow-lg shadow-cyan-500/20 transition-all font-bangla">
+                            <i data-lucide="navigation" class="w-4 h-4"></i>
+                            <span>Google Maps-এ লোকেশন দেখুন</span>
+                        </a>
+
+                        <a href="https://wa.me/8801344151460?text=Assalamu%20Alaikum%20Rakib%20Gadget%20House%20(RGH)!%20Dokaner%20location%20somporke%20jante%20chai." target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-3 rounded-2xl bg-slate-800 hover:bg-slate-700 text-emerald-400 border border-slate-700 font-bold text-xs sm:text-sm transition-all font-bangla">
+                            <i data-lucide="message-circle" class="w-4 h-4"></i>
+                            <span>WhatsApp-এ যোগাযোগ</span>
+                        </a>
+
+                        <button id="edit-map-link-btn" onclick="openMapSettingsModal()" class="hidden items-center gap-1.5 px-3.5 py-3 rounded-2xl bg-amber-500/15 hover:bg-amber-500/25 text-amber-300 border border-amber-500/30 font-bold text-xs transition-all font-bangla">
+                            <i data-lucide="settings" class="w-4 h-4"></i>
+                            <span>ম্যাপ লিংক সেট করুন</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Interactive Map Preview / Embed Container -->
+                <div class="lg:col-span-6">
+                    <div id="map-embed-wrapper" class="hidden rounded-2xl overflow-hidden border border-slate-800 bg-slate-950 h-64 sm:h-72">
+                        <iframe id="custom-map-iframe" src="" class="w-full h-full border-0" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+                    </div>
+
+                    <div id="map-default-card" class="rounded-2xl border border-slate-800 bg-slate-950/90 p-6 h-64 sm:h-72 flex flex-col justify-between relative overflow-hidden">
+                        <div class="absolute -right-10 -bottom-10 w-44 h-44 rounded-full bg-cyan-500/10 blur-2xl pointer-events-none"></div>
+                        <div class="flex items-start justify-between gap-3">
+                            <div class="w-12 h-12 rounded-2xl bg-cyan-500/15 text-cyan-400 flex items-center justify-center shrink-0">
+                                <i data-lucide="map" class="w-6 h-6"></i>
+                            </div>
+                            <span class="px-3 py-1 rounded-full text-[11px] font-bold bg-slate-900 text-slate-300 border border-slate-800">
+                                Thakurgaon, BD
+                            </span>
+                        </div>
+                        <div class="space-y-1.5 z-10">
+                            <h4 class="text-base font-bold text-white font-bangla">Rakib Gadget House (RGH)</h4>
+                            <p class="text-xs sm:text-sm text-slate-300">
+                                RH Plaza, Bangabandhu Road, Thakurgaon (Adjacent to Islam Plaza)
+                            </p>
+                            <p class="text-xs text-slate-400 font-bangla">
+                                এক ক্লিকে Google Maps খুলে সরাসরি শোরুমে আসার দিকনির্দেশনা দেখুন।
+                            </p>
+                        </div>
+                        <div class="z-10">
+                            <a id="map-card-link" href="https://www.google.com/maps/search/?api=1&query=RH+Plaza%2C+Bangabandhu+Road%2C+Thakurgaon" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 text-xs font-extrabold text-cyan-400 hover:text-cyan-300 font-bangla">
+                                <span>Google Maps-এ খুলুন</span>
+                                <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-slate-900/90 border-t border-slate-800/80 mt-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Shop Identity -->
+                <div>
+                    <div class="flex items-center gap-3 mb-3">
+                        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-cyan-400 to-blue-600 flex items-center justify-center font-extrabold text-slate-950 text-sm">
+                            RGH
+                        </div>
+                        <div>
+                            <h4 class="text-base font-extrabold text-white">Rakib Gadget House (RGH)</h4>
+                            <span class="text-xs text-cyan-400 font-bangla">বিশ্বস্ত গ্যাজেট ও কাস্টম স্কিন শপ</span>
+                        </div>
+                    </div>
+                    <p class="text-sm text-slate-400 font-bangla leading-relaxed">
+                        সব মডেলের স্মার্টফোন ও ল্যাপটপের কাস্টম স্কিন, প্রিমিয়াম ওয়াটারপ্রুফ স্টিকার এবং অরিজিনাল মোবাইল এক্সেসরিজ—সারাদেশে হোম ডেলিভারি সুবিধা।
+                    </p>
+                </div>
+
+                <!-- Payment Numbers Info -->
+                <div>
+                    <h5 class="text-sm font-bold text-white uppercase tracking-wider mb-3 font-bangla">পেমেন্ট ও যোগাযোগ নাম্বার</h5>
+                    <div class="space-y-2.5 text-sm text-slate-300 font-bangla">
+                        <div class="p-3 rounded-2xl bg-slate-950/80 border border-slate-800 flex items-center justify-between">
+                            <div>
+                                <span class="text-xs text-pink-400 font-bold block">bKash / Nagad / Upay (পেমেন্ট নাম্বার)</span>
+                                <span class="font-mono font-bold text-white text-base">01798903328</span>
+                            </div>
+                            <button onclick="copyText('01798903328', 'পেমেন্ট নাম্বার 01798903328 কপি হয়েছে!')" class="px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs text-cyan-400 font-semibold flex items-center gap-1">
+                                <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+                                <span>কপি</span>
+                            </button>
+                        </div>
+                        <div class="p-3 rounded-2xl bg-slate-950/80 border border-slate-800 flex items-center justify-between">
+                            <div>
+                                <span class="text-xs text-emerald-400 font-bold block">WhatsApp অর্ডার ও কল নাম্বার</span>
+                                <span class="font-mono font-bold text-white text-base">01344151460</span>
+                            </div>
+                            <button onclick="copyText('01344151460', 'WhatsApp নাম্বার 01344151460 কপি হয়েছে!')" class="px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs text-cyan-400 font-semibold flex items-center gap-1">
+                                <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+                                <span>কপি</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Address & Direct Contact -->
+                <div>
+                    <h5 class="text-sm font-bold text-white uppercase tracking-wider mb-3 font-bangla">দোকানের ঠিকানা ও যোগাযোগ</h5>
+                    <div class="space-y-2.5 text-sm text-slate-300">
+                        <p class="flex items-start gap-2.5">
+                            <i data-lucide="map-pin" class="w-4 h-4 text-cyan-400 shrink-0 mt-1"></i>
+                            <span>RH Plaza, Bangabandhu Road, Thakurgaon (Adjacent to Islam Plaza)</span>
+                        </p>
+                        <p class="flex items-center gap-2.5">
+                            <i data-lucide="phone-call" class="w-4 h-4 text-amber-400 shrink-0"></i>
+                            <a href="tel:01344151460" class="hover:text-cyan-400 font-semibold">01344151460</a>
+                        </p>
+                        <div class="pt-2 flex flex-wrap gap-2">
+                            <a href="https://wa.me/8801344151460?text=Assalamu%20Alaikum%20Rakib%20Gadget%20House%20(RGH)!%20Ami%20sticker%2Fskin%20somporke%20jante%20chai." target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold transition-all shadow-lg shadow-emerald-600/20 font-bangla">
+                                <i data-lucide="message-circle" class="w-4 h-4"></i>
+                                <span>WhatsApp-এ মেসেজ দিন</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="border-t border-slate-800/80 mt-8 pt-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
+                <p>© <span id="year"></span> Rakib Gadget House (RGH). All rights reserved.</p>
+                <p class="font-bangla">RH Plaza, Bangabandhu Road, Thakurgaon</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ===================================================================== -->
+    <!-- FLOATING CART BUTTON (Mobile Friendly) -->
+    <!-- ===================================================================== -->
+    <button onclick="openCartDrawer()" id="floating-cart-btn" class="fixed bottom-5 left-5 z-30 hidden items-center gap-2.5 px-4 py-3 rounded-2xl bg-gradient-to-r from-amber-400 to-orange-500 text-slate-950 font-extrabold text-sm shadow-2xl shadow-amber-500/30 hover:scale-105 transition-transform">
+        <i data-lucide="shopping-bag" class="w-5 h-5"></i>
+        <span class="font-bangla">কার্ট (<span id="floating-cart-count">0</span>)</span>
+        <span class="px-2 py-0.5 rounded-lg bg-slate-950/15 text-xs" id="floating-cart-total">৳0</span>
+    </button>
+
+    <!-- ===================================================================== -->
+    <!-- DRAWER: SHOPPING CART -->
+    <!-- ===================================================================== -->
+    <div id="cart-drawer" class="fixed inset-0 z-50 hidden justify-end bg-slate-950/80 backdrop-blur-sm">
+        <div class="bg-slate-900 border-l border-slate-800 w-full max-w-md h-full flex flex-col shadow-2xl">
+            <div class="px-6 py-4 border-b border-slate-800 flex items-center justify-between">
+                <div class="flex items-center gap-2.5">
+                    <i data-lucide="shopping-cart" class="w-5 h-5 text-cyan-400"></i>
+                    <h3 class="text-lg font-bold text-white font-bangla">আপনার শপিং কার্ট</h3>
+                </div>
+                <button onclick="closeCartDrawer()" class="p-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+
+            <div id="cart-items-container" class="flex-1 overflow-y-auto p-5 space-y-3"></div>
+
+            <div id="cart-footer" class="p-5 border-t border-slate-800 bg-slate-950/90 space-y-4">
+                <div class="flex items-center justify-between text-base font-bold">
+                    <span class="text-slate-300 font-bangla">সাবটোটাল (Subtotal):</span>
+                    <span id="cart-subtotal-amount" class="text-xl text-amber-400">৳ 0</span>
+                </div>
+                <button onclick="proceedToCheckoutFromCart()" class="w-full py-3.5 rounded-2xl bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-slate-950 font-extrabold text-sm shadow-lg shadow-cyan-500/25 transition-all flex items-center justify-center gap-2 font-bangla">
+                    <span>অর্ডার ও পেমেন্ট সম্পন্ন করুন</span>
+                    <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- MODAL: CHECKOUT & PAYMENT SYSTEM (bKash / Nagad / Upay / COD) -->
+    <!-- ===================================================================== -->
+    <div id="checkout-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/85 backdrop-blur-md">
+        <div class="bg-slate-900 border border-slate-800 rounded-3xl max-w-2xl w-full overflow-hidden shadow-2xl max-h-[92vh] flex flex-col">
+            <div class="px-6 py-4 border-b border-slate-800 flex items-center justify-between bg-slate-900">
+                <div class="flex items-center gap-2.5">
+                    <div class="w-8 h-8 rounded-xl bg-emerald-500/20 text-emerald-400 flex items-center justify-center">
+                        <i data-lucide="credit-card" class="w-4 h-4"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-white font-bangla">অর্ডার কনফার্ম ও পেমেন্ট</h3>
+                </div>
+                <button onclick="closeCheckoutModal()" class="p-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+
+            <form id="checkout-form" onsubmit="submitOrder(event)" class="overflow-y-auto p-6 space-y-5">
+                <!-- Order Items Summary Box -->
+                <div class="bg-slate-950/90 border border-slate-800 rounded-2xl p-4">
+                    <h4 class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-2.5 font-bangla">অর্ডার সামারি:</h4>
+                    <div id="checkout-summary-items" class="space-y-1.5 text-sm text-slate-200 max-h-32 overflow-y-auto pr-1 font-bangla"></div>
+                    <div class="border-t border-slate-800 mt-3 pt-2.5 space-y-1 text-sm font-bangla">
+                        <div class="flex justify-between text-slate-400">
+                            <span>প্রোডাক্ট মূল্য:</span>
+                            <span id="checkout-items-subtotal">৳ 0</span>
+                        </div>
+                        <div class="flex justify-between text-slate-400">
+                            <span>ডেলিভারি চার্জ:</span>
+                            <span id="checkout-delivery-fee">৳ 50</span>
+                        </div>
+                        <div class="flex justify-between text-base font-extrabold text-amber-400 pt-1">
+                            <span>সর্বমোট পরিশোধযোগ্য:</span>
+                            <span id="checkout-grand-total">৳ 0</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Customer Info -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-xs font-bold text-slate-300 mb-1.5 font-bangla">আপনার নাম *</label>
+                        <input type="text" id="cust-name" required placeholder="আপনার পূর্ণ নাম লিখুন" class="w-full px-4 py-2.5 rounded-xl bg-slate-950 border border-slate-800 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-cyan-500 font-bangla">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-300 mb-1.5 font-bangla">মোবাইল নাম্বার *</label>
+                        <input type="tel" id="cust-phone" required placeholder="01XXXXXXXXX" class="w-full px-4 py-2.5 rounded-xl bg-slate-950 border border-slate-800 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-cyan-500">
+                    </div>
+                </div>
+
+                <!-- Delivery Area & Device Model -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-xs font-bold text-slate-300 mb-1.5 font-bangla">ডেলিভারি এলাকা *</label>
+                        <select id="delivery-zone" onchange="updateCheckoutTotals()" class="w-full px-4 py-2.5 rounded-xl bg-slate-950 border border-slate-800 text-sm text-white focus:outline-none focus:border-cyan-500 font-bangla">
+                            <option value="50">ঠাকুরগাঁও সদর / দোকানে পিকআপ (৳৫০)</option>
+                            <option value="110">ঠাকুরগাঁওয়ের বাইরে / সারাদেশে কুরিয়ার (৳১১০)</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-300 mb-1.5 font-bangla">ফোন/ল্যাপটপ মডেল (যদি স্কিন হয়)</label>
+                        <input type="text" id="cust-device-model" placeholder="যেমন: Redmi Note 12 / HP 15s" class="w-full px-4 py-2.5 rounded-xl bg-slate-950 border border-slate-800 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-cyan-500 font-bangla">
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold text-slate-300 mb-1.5 font-bangla">পূর্ণ ঠিকানা *</label>
+                    <textarea id="cust-address" rows="2" required placeholder="বাসা/রাস্তা নং, থানা, জেলা লিখুন..." class="w-full px-4 py-2.5 rounded-xl bg-slate-950 border border-slate-800 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-cyan-500 font-bangla"></textarea>
+                </div>
+
+                <!-- Payment Method Selection -->
+                <div>
+                    <label class="block text-xs font-bold text-slate-300 mb-2 font-bangla">পেমেন্ট মেথড নির্বাচন করুন *</label>
+                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+                        <label class="cursor-pointer">
+                            <input type="radio" name="payment-method" value="bKash" checked onchange="handlePaymentMethodChange()" class="peer sr-only">
+                            <div class="p-3 rounded-2xl bg-slate-950 border-2 border-slate-800 peer-checked:border-pink-500 peer-checked:bg-pink-500/10 text-center transition-all">
+                                <span class="block font-extrabold text-pink-400 text-sm">bKash</span>
+                                <span class="text-[11px] text-slate-400 font-bangla">বিকাশ</span>
+                            </div>
+                        </label>
+
+                        <label class="cursor-pointer">
+                            <input type="radio" name="payment-method" value="Nagad" onchange="handlePaymentMethodChange()" class="peer sr-only">
+                            <div class="p-3 rounded-2xl bg-slate-950 border-2 border-slate-800 peer-checked:border-orange-500 peer-checked:bg-orange-500/10 text-center transition-all">
+                                <span class="block font-extrabold text-orange-400 text-sm">Nagad</span>
+                                <span class="text-[11px] text-slate-400 font-bangla">নগদ</span>
+                            </div>
+                        </label>
+
+                        <label class="cursor-pointer">
+                            <input type="radio" name="payment-method" value="Upay" onchange="handlePaymentMethodChange()" class="peer sr-only">
+                            <div class="p-3 rounded-2xl bg-slate-950 border-2 border-slate-800 peer-checked:border-blue-500 peer-checked:bg-blue-500/10 text-center transition-all">
+                                <span class="block font-extrabold text-blue-400 text-sm">Upay</span>
+                                <span class="text-[11px] text-slate-400 font-bangla">উপায়</span>
+                            </div>
+                        </label>
+
+                        <label class="cursor-pointer">
+                            <input type="radio" name="payment-method" value="Cash on Delivery" onchange="handlePaymentMethodChange()" class="peer sr-only">
+                            <div class="p-3 rounded-2xl bg-slate-950 border-2 border-slate-800 peer-checked:border-emerald-500 peer-checked:bg-emerald-500/10 text-center transition-all">
+                                <span class="block font-extrabold text-emerald-400 text-sm">COD</span>
+                                <span class="text-[11px] text-slate-400 font-bangla">ক্যাশ অন ডেলিভারি</span>
+                            </div>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Mobile Banking Payment Box -->
+                <div id="mobile-payment-box" class="bg-gradient-to-br from-slate-950 to-slate-900 border border-cyan-500/30 rounded-2xl p-4 space-y-3">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <div>
+                            <span class="text-xs text-cyan-400 font-bold font-bangla block">এই নাম্বারে পেমেন্ট পাঠান (<span id="selected-gateway-label">bKash</span>):</span>
+                            <span class="text-lg font-mono font-extrabold text-white tracking-wide">01798903328</span>
+                        </div>
+                        <button type="button" onclick="copyText('01798903328', 'পেমেন্ট নাম্বার 01798903328 কপি হয়েছে!')" class="px-3.5 py-2 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-bold text-xs flex items-center gap-1.5 transition-all font-bangla">
+                            <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+                            <span>নাম্বার কপি করুন</span>
+                        </button>
+                    </div>
+
+                    <p class="text-xs text-slate-300 font-bangla">
+                        টাকা পাঠানোর পর যে নাম্বার থেকে পাঠিয়েছেন সেটি (Sender Number) এবং Transaction ID (TrxID) নিচে লিখুন:
+                    </p>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <div>
+                            <label class="block text-[11px] font-bold text-slate-300 mb-1 font-bangla">Sender Number (যে নাম্বার থেকে টাকা পাঠিয়েছেন) *</label>
+                            <input type="tel" id="pay-sender-number" placeholder="01XXXXXXXXX" class="w-full px-3.5 py-2 rounded-xl bg-slate-900 border border-slate-700 text-xs text-white focus:outline-none focus:border-cyan-500">
+                        </div>
+                        <div>
+                            <label class="block text-[11px] font-bold text-slate-300 mb-1 font-bangla">Transaction ID (TrxID) *</label>
+                            <input type="text" id="pay-trx-id" placeholder="যেমন: 9H7K2M4P1Q" class="w-full px-3.5 py-2 rounded-xl bg-slate-900 border border-slate-700 text-xs text-white uppercase focus:outline-none focus:border-cyan-500">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Submit Button -->
+                <div class="pt-2">
+                    <button type="submit" id="submit-order-btn" class="w-full py-3.5 rounded-2xl bg-gradient-to-r from-emerald-500 to-cyan-500 hover:from-emerald-400 hover:to-cyan-400 text-slate-950 font-extrabold text-sm sm:text-base shadow-lg shadow-emerald-500/25 transition-all flex items-center justify-center gap-2 font-bangla">
+                        <i data-lucide="check-circle-2" class="w-5 h-5"></i>
+                        <span>অর্ডার কনফার্ম করুন ও WhatsApp-এ পাঠান</span>
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- MODAL: PRODUCT DETAILS QUICK VIEW -->
+    <!-- ===================================================================== -->
+    <div id="detail-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/80 backdrop-blur-md">
+        <div class="bg-slate-900 border border-slate-800 rounded-3xl max-w-2xl w-full overflow-hidden shadow-2xl max-h-[92vh] flex flex-col">
+            <div class="flex items-center justify-between px-6 py-4 border-b border-slate-800">
+                <span id="detail-category-badge" class="px-3 py-1 rounded-full text-xs font-bold bg-cyan-500/15 text-cyan-400 border border-cyan-500/30">
+                    Category
+                </span>
+                <button onclick="closeDetailModal()" class="p-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+
+            <div class="overflow-y-auto p-6 space-y-6">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 items-center">
+                    <div class="aspect-square rounded-2xl overflow-hidden bg-slate-950 border border-slate-800 flex items-center justify-center">
+                        <img id="detail-image" src="" alt="Product" class="w-full h-full object-cover">
+                    </div>
+
+                    <div class="space-y-4">
+                        <div>
+                            <h3 id="detail-title" class="text-xl sm:text-2xl font-extrabold text-white leading-snug">
+                                Product Title
+                            </h3>
+                            <div class="mt-2 flex items-baseline gap-2">
+                                <span id="detail-price" class="text-2xl sm:text-3xl font-extrabold text-amber-400">৳ 0</span>
+                                <span class="text-xs text-slate-400 font-bangla">(সেরা দাম)</span>
+                            </div>
+                        </div>
+
+                        <div class="space-y-2 pt-2 border-t border-slate-800/80 text-sm">
+                            <div class="flex items-center justify-between">
+                                <span class="text-slate-400 font-bangla">ফিনিশ / টাইপ:</span>
+                                <span id="detail-finish" class="font-semibold text-cyan-300">Matte</span>
+                            </div>
+                            <div class="flex items-center justify-between">
+                                <span class="text-slate-400 font-bangla">উপলব্ধতা:</span>
+                                <span class="font-semibold text-emerald-400 font-bangla">স্টকে আছে (In Stock)</span>
+                            </div>
+                        </div>
+
+                        <div>
+                            <h4 class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-1.5 font-bangla">বিস্তারিত বিবরণ:</h4>
+                            <p id="detail-description" class="text-sm text-slate-300 leading-relaxed font-bangla"></p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2">
+                    <button id="detail-add-cart-btn" class="flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-white font-bold text-sm border border-slate-700 transition-all font-bangla">
+                        <i data-lucide="shopping-cart" class="w-4 h-4 text-cyan-400"></i>
+                        <span>কার্টে যোগ করুন</span>
+                    </button>
+                    <button id="detail-direct-order-btn" class="flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-slate-950 font-extrabold text-sm transition-all font-bangla">
+                        <i data-lucide="credit-card" class="w-4 h-4"></i>
+                        <span>সরাসরি অর্ডার</span>
+                    </button>
+                    <a id="detail-whatsapp-btn" href="#" target="_blank" rel="noopener noreferrer" class="flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-sm transition-all font-bangla">
+                        <i data-lucide="message-circle" class="w-4 h-4"></i>
+                        <span>WhatsApp</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- MODAL: ADMIN LOGIN PIN MODAL -->
+    <!-- ===================================================================== -->
+    <div id="admin-pin-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/85 backdrop-blur-sm">
+        <div class="bg-slate-900 border border-slate-800 rounded-3xl max-w-sm w-full p-6 shadow-2xl">
+            <div class="w-12 h-12 rounded-2xl bg-cyan-500/15 text-cyan-400 flex items-center justify-center mx-auto mb-3">
+                <i data-lucide="key-round" class="w-6 h-6"></i>
+            </div>
+            <h3 class="text-lg font-bold text-white text-center font-bangla">এডমিন প্যানেল লগইন</h3>
+            <p class="text-xs text-slate-400 text-center mt-1 font-bangla">প্রোডাক্ট আপলোড, ম্যাপ সেটিংস বা অর্ডার দেখতে পিন দিন (PIN: <span class="text-cyan-400 font-bold">1234</span>)</p>
+            <form onsubmit="verifyAdminPin(event)" class="mt-4 space-y-4">
+                <input type="password" id="admin-pin-input" maxlength="8" required placeholder="****" class="w-full px-4 py-3 rounded-xl bg-slate-950 border border-slate-800 text-center text-lg tracking-widest text-white focus:outline-none focus:border-cyan-500">
+                <div class="grid grid-cols-2 gap-3">
+                    <button type="button" onclick="closeAdminPinModal()" class="py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-sm font-semibold text-slate-300 font-bangla">বাতিল</button>
+                    <button type="submit" class="py-2.5 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-sm font-bold text-slate-950 font-bangla">প্রবেশ করুন</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- MODAL: ADD / UPLOAD / EDIT PRODUCT -->
+    <!-- ===================================================================== -->
+    <div id="product-form-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/85 backdrop-blur-md">
+        <div class="bg-slate-900 border border-slate-800 rounded-3xl max-w-xl w-full overflow-hidden shadow-2xl max-h-[92vh] flex flex-col">
+            <div class="flex items-center justify-between px-6 py-4 border-b border-slate-800">
+                <div class="flex items-center gap-2.5">
+                    <div class="w-8 h-8 rounded-xl bg-cyan-500/20 text-cyan-400 flex items-center justify-center">
+                        <i data-lucide="image-plus" class="w-4 h-4"></i>
+                    </div>
+                    <h3 id="form-modal-title" class="text-lg font-bold text-white font-bangla">নতুন স্টিকার / প্রোডাক্ট আপলোড করুন</h3>
+                </div>
+                <button onclick="closeProductModal()" class="p-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+
+            <form id="product-form" onsubmit="saveProduct(event)" class="overflow-y-auto p-6 space-y-4">
+                <input type="hidden" id="edit-product-id">
+
+                <!-- Image Upload & Preview -->
+                <div>
+                    <label class="block text-xs font-bold text-slate-300 mb-2 font-bangla">ডিভাইস থেকে ছবি আপলোড বা লিংক দিন *</label>
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 items-center">
+                        <div class="aspect-square rounded-2xl bg-slate-950 border-2 border-dashed border-slate-700 overflow-hidden flex items-center justify-center">
+                            <img id="form-image-preview" src="https://placehold.co/400x400/0f172a/38bdf8?text=Preview" alt="Preview" class="w-full h-full object-cover">
+                        </div>
+
+                        <div class="sm:col-span-2 space-y-3">
+                            <label class="flex flex-col items-center justify-center w-full py-3.5 px-4 rounded-2xl bg-cyan-500/10 hover:bg-cyan-500/20 border border-dashed border-cyan-500/50 text-cyan-300 cursor-pointer transition-all text-center">
+                                <div class="flex items-center gap-2 text-sm font-bold font-bangla">
+                                    <i data-lucide="upload-cloud" class="w-5 h-5"></i>
+                                    <span>গ্যালারি / ফাইল থেকে ছবি বাছুন</span>
+                                </div>
+                                <span class="text-[11px] text-slate-400 mt-1 font-bangla">অটো রিসাইজ ও সেভ হবে</span>
+                                <input type="file" id="image-file-input" accept="image/*" class="hidden" onchange="handleImageFileUpload(event)">
+                            </label>
+
+                            <input type="url" id="image-url-input" oninput="handleImageUrlInput(this.value)" placeholder="অথবা ছবির ডিরেক্ট লিংক (URL) পেস্ট করুন..." class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-800 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-cyan-500 font-bangla">
+                        </div>
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold text-slate-300 mb-1.5 font-bangla">প্রোডাক্ট / স্টিকারের নাম *</label>
+                    <input type="text" id="prod-title" required placeholder="যেমন: Carbon Fiber Mobile Skin বা Laptop Sticker" class="w-full px-4 py-2.5 rounded-xl bg-slate-950 border border-slate-800 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-cyan-500 font-bangla">
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-xs font-bold text-slate-300 mb-1.5 font-bangla">ক্যাটাগরি নির্বাচন করুন *</label>
+                        <select id="prod-category" required class="w-full px-4 py-2.5 rounded-xl bg-slate-950 border border-slate-800 text-sm text-white focus:outline-none focus:border-cyan-500 font-bangla">
+                            <option value="Mobile Skins">Mobile Skins</option>
+                            <option value="Laptop Skins">Laptop Skins</option>
+                            <option value="Custom Stickers">Custom Stickers</option>
+                            <option value="Gadgets & Accessories">Gadgets & Accessories</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-bold text-slate-300 mb-1.5 font-bangla">দাম (টাকায় - ৳) *</label>
+                        <input type="number" id="prod-price" required min="0" step="1" placeholder="যেমন: 250" class="w-full px-4 py-2.5 rounded-xl bg-slate-950 border border-slate-800 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-cyan-500">
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold text-slate-300 mb-1.5 font-bangla">ম্যাটেরিয়াল / ফিনিশ / টাইপ</label>
+                    <select id="prod-finish" class="w-full px-4 py-2.5 rounded-xl bg-slate-950 border border-slate-800 text-sm text-white focus:outline-none focus:border-cyan-500 font-bangla">
+                        <option value="3M Textured">3M Textured (থ্রি-এম টেক্সচার্ড)</option>
+                        <option value="Matte">Matte Finish (ম্যাট ফিনিশ)</option>
+                        <option value="Glossy">Glossy / HD Print (গ্লসি)</option>
+                        <option value="Waterproof Vinyl">Waterproof Vinyl (ওয়াটারপ্রুফ)</option>
+                        <option value="Original Accessory">Original Gadget / Accessory</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold text-slate-300 mb-1.5 font-bangla">বিস্তারিত তথ্য</label>
+                    <textarea id="prod-desc" rows="3" placeholder="যেমন: সব মডেলের ফোন বা ল্যাপটপের জন্য কাস্টম কাট ও প্রিমিয়াম ফিনিশিং।" class="w-full px-4 py-2.5 rounded-xl bg-slate-950 border border-slate-800 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-cyan-500 font-bangla"></textarea>
+                </div>
+
+                <div class="pt-3 border-t border-slate-800 flex items-center justify-end gap-3">
+                    <button type="button" onclick="closeProductModal()" class="px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-sm font-semibold text-slate-300 font-bangla">বাতিল</button>
+                    <button type="submit" id="save-product-submit-btn" class="px-6 py-2.5 rounded-xl bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-sm font-bold text-slate-950 shadow-lg shadow-cyan-500/20 font-bangla">
+                        সংরক্ষণ করুন
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- MODAL: ADMIN GOOGLE MAPS SETTINGS -->
+    <!-- ===================================================================== -->
+    <div id="map-settings-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/85 backdrop-blur-md">
+        <div class="bg-slate-900 border border-slate-800 rounded-3xl max-w-lg w-full overflow-hidden shadow-2xl">
+            <div class="flex items-center justify-between px-6 py-4 border-b border-slate-800">
+                <div class="flex items-center gap-2.5">
+                    <div class="w-8 h-8 rounded-xl bg-cyan-500/20 text-cyan-400 flex items-center justify-center">
+                        <i data-lucide="map" class="w-4 h-4"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-white font-bangla">Google Maps লিংক ও Embed সেটিংস</h3>
+                </div>
+                <button onclick="closeMapSettingsModal()" class="p-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+
+            <form onsubmit="saveMapSettings(event)" class="p-6 space-y-4">
+                <div>
+                    <label class="block text-xs font-bold text-slate-300 mb-1.5 font-bangla">কাস্টম Google Maps Share লিংক (ঐচ্ছিক)</label>
+                    <input type="url" id="map-share-url-input" placeholder="https://maps.app.goo.gl/... বা https://www.google.com/maps/..." class="w-full px-4 py-2.5 rounded-xl bg-slate-950 border border-slate-800 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-cyan-500">
+                    <p class="text-[11px] text-slate-400 mt-1 font-bangla">খালি রাখলে ডিফল্টভাবে "RH Plaza, Bangabandhu Road, Thakurgaon" সার্চ লিংক ব্যবহার হবে।</p>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold text-slate-300 mb-1.5 font-bangla">Google Maps Embed URL (ঐচ্ছিক)</label>
+                    <input type="url" id="map-embed-url-input" placeholder="https://www.google.com/maps/embed?pb=..." class="w-full px-4 py-2.5 rounded-xl bg-slate-950 border border-slate-800 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-cyan-500">
+                    <p class="text-[11px] text-slate-400 mt-1 font-bangla">Google Maps-এর Share > Embed a map থেকে `src="..."` এর ভেতরের লিংকটি দিলে ওয়েবসাইটে লাইভ ম্যাপ দেখাবে।</p>
+                </div>
+
+                <div class="pt-3 border-t border-slate-800 flex items-center justify-end gap-3">
+                    <button type="button" onclick="closeMapSettingsModal()" class="px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-sm font-semibold text-slate-300 font-bangla">বাতিল</button>
+                    <button type="submit" class="px-5 py-2.5 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-sm font-bold text-slate-950 font-bangla">সেভ করুন</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- MODAL: ADMIN INCOMING ORDERS VIEWER -->
+    <!-- ===================================================================== -->
+    <div id="orders-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/85 backdrop-blur-md">
+        <div class="bg-slate-900 border border-slate-800 rounded-3xl max-w-4xl w-full overflow-hidden shadow-2xl max-h-[92vh] flex flex-col">
+            <div class="flex items-center justify-between px-6 py-4 border-b border-slate-800">
+                <div class="flex items-center gap-2.5">
+                    <div class="w-8 h-8 rounded-xl bg-emerald-500/20 text-emerald-400 flex items-center justify-center">
+                        <i data-lucide="clipboard-list" class="w-4 h-4"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-white font-bangla">কাস্টমার অর্ডারসমূহ (Placed Orders)</h3>
+                </div>
+                <button onclick="closeOrdersModal()" class="p-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+
+            <div id="orders-list-container" class="overflow-y-auto p-6 space-y-4"></div>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- MODAL: CUSTOM CONFIRMATION DIALOG -->
+    <!-- ===================================================================== -->
+    <div id="confirm-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/85 backdrop-blur-sm">
+        <div class="bg-slate-900 border border-slate-800 rounded-3xl max-w-sm w-full p-6 shadow-2xl text-center">
+            <div class="w-12 h-12 rounded-2xl bg-rose-500/15 text-rose-400 flex items-center justify-center mx-auto mb-4">
+                <i data-lucide="alert-triangle" class="w-6 h-6"></i>
+            </div>
+            <h4 id="confirm-title" class="text-lg font-bold text-white font-bangla">আপনি কি নিশ্চিত?</h4>
+            <p id="confirm-message" class="text-sm text-slate-400 mt-1.5 font-bangla">এই কাজটি আর ফিরিয়ে আনা যাবে না।</p>
+            <div class="grid grid-cols-2 gap-3 mt-6">
+                <button onclick="closeConfirmModal()" class="px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-sm font-semibold text-slate-300 font-bangla">না, থাক</button>
+                <button id="confirm-yes-btn" class="px-4 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-500 text-sm font-bold text-white font-bangla">হ্যাঁ, নিশ্চিত</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Firebase SDK & Application Logic -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import { getAuth, signInAnonymously, signInWithCustomToken, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import { getFirestore, collection, doc, addDoc, setDoc, updateDoc, deleteDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+        // Shop & Contact Constants
+        const SHOP_NAME = 'Rakib Gadget House (RGH)';
+        const WHATSAPP_NUMBER = '8801344151460';
+        const DISPLAY_PHONE = '01344151460';
+        const PAYMENT_NUMBER = '01798903328';
+        const SHOP_ADDRESS = 'RH Plaza, Bangabandhu Road, Thakurgaon (Adjacent to Islam Plaza)';
+        const DEFAULT_MAPS_URL = 'https://www.google.com/maps/search/?api=1&query=RH+Plaza%2C+Bangabandhu+Road%2C+Thakurgaon';
+        const ADMIN_PIN = '1234';
+
+        // Local fallback storage keys
+        const LS_PRODUCTS_KEY = 'rgh_products_v2';
+        const LS_ORDERS_KEY = 'rgh_orders_v2';
+        const LS_SETTINGS_KEY = 'rgh_settings_v2';
+
+        // Default Seed Products
+        const DEFAULT_PRODUCTS = [
+            {
+                id: 'rgh-seed-1',
+                title: '3M Black Matrix Textured Mobile Skin',
+                category: 'Mobile Skins',
+                price: 250,
+                finish: '3M Textured',
+                image: 'https://images.unsplash.com/photo-1605236453806-6ff36851218e?auto=format&fit=crop&w=800&q=80',
+                description: 'প্রিমিয়াম 3M ম্যাট্রিক্স টেক্সচার্ড ব্যাক স্কিন। বিভিন্ন স্মার্টফোন মডেলের জন্য প্রিসিশন কাট ও প্রটেকশন।',
+                createdAt: Date.now() - 8000
+            },
+            {
+                id: 'rgh-seed-2',
+                title: 'Cyberpunk Neon Full Laptop Skin',
+                category: 'Laptop Skins',
+                price: 450,
+                finish: 'Matte',
+                image: 'https://images.unsplash.com/photo-1525547719571-a2d4ac8945e2?auto=format&fit=crop&w=800&q=80',
+                description: 'ল্যাপটপের বাইরের অংশে অ্যান্টি-স্ক্র্যাচ ম্যাট ফিনিশ লুক। পরিষ্কারভাবে রিমুভ করা যায়।',
+                createdAt: Date.now() - 7000
+            },
+            {
+                id: 'rgh-seed-3',
+                title: 'Waterproof Vinyl Custom Sticker Pack',
+                category: 'Custom Stickers',
+                price: 180,
+                finish: 'Waterproof Vinyl',
+                image: 'https://images.unsplash.com/photo-1572375992501-4b0892d50c69?auto=format&fit=crop&w=800&q=80',
+                description: 'ল্যাপটপ, মোবাইল ব্যাক কভার, বাইক বা হেলমেটে লাগানোর জন্য ওয়াটারপ্রুফ ডাই-কাট স্টিকার কালেকশন।',
+                createdAt: Date.now() - 6000
+            },
+            {
+                id: 'rgh-seed-4',
+                title: 'TWS Wireless Earbuds & Fast Charger Combo',
+                category: 'Gadgets & Accessories',
+                price: 1150,
+                finish: 'Original Accessory',
+                image: 'https://images.unsplash.com/photo-1590658268037-6bf12165a8df?auto=format&fit=crop&w=800&q=80',
+                description: 'দৈনন্দিন ব্যবহারের জন্য প্রিমিয়াম অডিও ও গ্যাজেট এক্সেসরিজ—Rakib Gadget House (RGH) কালেকশন।',
+                createdAt: Date.now() - 5000
+            },
+            {
+                id: 'rgh-seed-5',
+                title: 'Cyber Circuit Matte Mobile Skin',
+                category: 'Mobile Skins',
+                price: 280,
+                finish: 'Matte',
+                image: 'https://images.unsplash.com/photo-1592899677977-9c10ca588bbd?auto=format&fit=crop&w=800&q=80',
+                description: 'ম্যাট টেক্সচারে সার্কিট প্যাটার্ন মোবাইল স্কিন। হাতের ঘাম বা দাগ সহজে পড়ে না।',
+                createdAt: Date.now() - 4000
+            },
+            {
+                id: 'rgh-seed-6',
+                title: 'Carbon Fiber Laptop Top Skin',
+                category: 'Laptop Skins',
+                price: 420,
+                finish: '3M Textured',
+                image: 'https://images.unsplash.com/photo-1517336714731-489689fd1ca8?auto=format&fit=crop&w=800&q=80',
+                description: 'ক্লাসিক কার্বন ফাইবার টেক্সচার ল্যাপটপ স্কিন—স্টাইল ও স্ক্র্যাচ প্রটেকশন একসাথে।',
+                createdAt: Date.now() - 3000
+            },
+            {
+                id: 'rgh-seed-7',
+                title: 'Glossy Custom Aesthetic Stickers',
+                category: 'Custom Stickers',
+                price: 150,
+                finish: 'Glossy',
+                image: 'https://images.unsplash.com/photo-1558981403-c5f9899a28bc?auto=format&fit=crop&w=800&q=80',
+                description: 'উজ্জ্বল গ্লসি প্রিন্টে কাস্টম স্টিকার সেট—নোটবুক, গ্যাজেট ও পার্সোনাল আইটেমের জন্য।',
+                createdAt: Date.now() - 2000
+            },
+            {
+                id: 'rgh-seed-8',
+                title: 'Fast Charging Adapter & Braided Cable',
+                category: 'Gadgets & Accessories',
+                price: 850,
+                finish: 'Original Accessory',
+                image: 'https://images.unsplash.com/photo-1583863788434-e58a36330cf0?auto=format&fit=crop&w=800&q=80',
+                description: 'নির্ভরযোগ্য চার্জিং অ্যাডাপ্টার ও টেকসই কেবল—ঠাকুরগাঁও শোরুমে ও অনলাইনে উপলব্ধ।',
+                createdAt: Date.now() - 1000
+            }
+        ];
+
+        // Global State
+        let db = null;
+        let auth = null;
+        let currentUser = null;
+        let cloudReady = false;
+        const appId = typeof __app_id !== 'undefined' ? __app_id : 'rakib-gadget-house-rgh';
+
+        let products = [];
+        let orders = [];
+        let shopSettings = { mapShareUrl: '', mapEmbedUrl: '' };
+        let cart = [];
+        let checkoutItems = [];
+        let currentCategory = 'All';
+        let isAdminMode = false;
+        let uploadedImageDataUrl = '';
+        let confirmCallback = null;
+
+        // =====================================================================
+        // INITIALIZATION & CLOUD + LOCAL FALLBACK
+        // =====================================================================
+        function loadLocalState() {
+            try {
+                const savedProds = JSON.parse(localStorage.getItem(LS_PRODUCTS_KEY) || 'null');
+                products = Array.isArray(savedProds) && savedProds.length > 0
+                    ? savedProds
+                    : DEFAULT_PRODUCTS.map(p => ({ ...p }));
+                products.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+
+                const savedOrders = JSON.parse(localStorage.getItem(LS_ORDERS_KEY) || '[]');
+                orders = Array.isArray(savedOrders) ? savedOrders : [];
+                orders.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+
+                const savedSettings = JSON.parse(localStorage.getItem(LS_SETTINGS_KEY) || 'null');
+                if (savedSettings && typeof savedSettings === 'object') {
+                    shopSettings = {
+                        mapShareUrl: savedSettings.mapShareUrl || '',
+                        mapEmbedUrl: savedSettings.mapEmbedUrl || ''
+                    };
+                }
+            } catch (e) {
+                products = DEFAULT_PRODUCTS.map(p => ({ ...p }));
+                orders = [];
+            }
+        }
+
+        function saveLocalProducts() {
+            try { localStorage.setItem(LS_PRODUCTS_KEY, JSON.stringify(products)); } catch (e) {}
+        }
+
+        function saveLocalOrders() {
+            try { localStorage.setItem(LS_ORDERS_KEY, JSON.stringify(orders)); } catch (e) {}
+        }
+
+        function saveLocalSettings() {
+            try { localStorage.setItem(LS_SETTINGS_KEY, JSON.stringify(shopSettings)); } catch (e) {}
+        }
+
+        async function initApp() {
+            document.getElementById('year').textContent = new Date().getFullYear();
+            loadLocalState();
+            applyMapSettingsUI();
+            updateOrdersBadge();
+            document.getElementById('loading-skeleton').classList.add('hidden');
+            renderCatalog();
+            lucide.createIcons();
+
+            try {
+                if (typeof __firebase_config === 'undefined') {
+                    setCloudStatus('লোকাল মোড সক্রিয়', 'amber');
+                    return;
+                }
+                const firebaseConfig = JSON.parse(__firebase_config);
+                const app = initializeApp(firebaseConfig);
+                auth = getAuth(app);
+                db = getFirestore(app);
+
+                if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+                    await signInWithCustomToken(auth, __initial_auth_token);
+                } else {
+                    await signInAnonymously(auth);
+                }
+
+                onAuthStateChanged(auth, (user) => {
+                    currentUser = user;
+                    if (user) {
+                        cloudReady = true;
+                        setCloudStatus('ক্লাউড সিঙ্ক সক্রিয়', 'emerald');
+                        subscribeToProducts();
+                        subscribeToOrders();
+                        subscribeToSettings();
+                    }
+                });
+            } catch (err) {
+                console.warn('Cloud fallback active:', err);
+                setCloudStatus('লোকাল মোড সক্রিয়', 'amber');
+            }
+        }
+
+        function setCloudStatus(text, color) {
+            const dot = document.getElementById('cloud-status-dot');
+            const label = document.getElementById('cloud-status-text');
+            label.textContent = text;
+            dot.className = color === 'emerald'
+                ? 'w-2 h-2 rounded-full bg-emerald-400'
+                : 'w-2 h-2 rounded-full bg-amber-400 animate-pulse';
+        }
+
+        function subscribeToProducts() {
+            if (!db || !currentUser) return;
+            const productsCol = collection(db, 'artifacts', appId, 'public', 'data', 'rgh_products');
+
+            onSnapshot(productsCol, async (snapshot) => {
+                if (snapshot.empty) {
+                    for (const item of DEFAULT_PRODUCTS) {
+                        const { id, ...data } = item;
+                        await setDoc(doc(productsCol, id), data);
+                    }
+                    return;
+                }
+                const list = [];
+                snapshot.forEach((docSnap) => {
+                    list.push({ id: docSnap.id, ...docSnap.data() });
+                });
+                list.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+                products = list;
+                saveLocalProducts();
+                renderCatalog();
+            }, (error) => {
+                console.warn('Products snapshot error, using local state:', error);
+            });
+        }
+
+        function subscribeToOrders() {
+            if (!db || !currentUser) return;
+            const ordersCol = collection(db, 'artifacts', appId, 'public', 'data', 'rgh_orders');
+
+            onSnapshot(ordersCol, (snapshot) => {
+                const list = [];
+                snapshot.forEach((docSnap) => {
+                    list.push({ id: docSnap.id, ...docSnap.data() });
+                });
+                list.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+                orders = list;
+                saveLocalOrders();
+                updateOrdersBadge();
+                if (!document.getElementById('orders-modal').classList.contains('hidden')) {
+                    renderOrdersList();
+                }
+            }, (error) => {
+                console.warn('Orders snapshot error:', error);
+            });
+        }
+
+        function subscribeToSettings() {
+            if (!db || !currentUser) return;
+            const settingsDoc = doc(db, 'artifacts', appId, 'public', 'data', 'rgh_settings', 'shop_config');
+
+            onSnapshot(settingsDoc, (docSnap) => {
+                if (docSnap.exists()) {
+                    const data = docSnap.data();
+                    shopSettings = {
+                        mapShareUrl: data.mapShareUrl || '',
+                        mapEmbedUrl: data.mapEmbedUrl || ''
+                    };
+                    saveLocalSettings();
+                    applyMapSettingsUI();
+                }
+            }, (error) => {
+                console.warn('Settings snapshot error:', error);
+            });
+        }
+
+        function updateOrdersBadge() {
+            document.getElementById('orders-badge-count').textContent = orders.length;
+        }
+
+        // =====================================================================
+        // GOOGLE MAPS LOCATION & ADMIN SETTINGS
+        // =====================================================================
+        function applyMapSettingsUI() {
+            const shareUrl = (shopSettings.mapShareUrl && shopSettings.mapShareUrl.trim())
+                ? shopSettings.mapShareUrl.trim()
+                : DEFAULT_MAPS_URL;
+
+            const openBtn = document.getElementById('open-google-maps-btn');
+            const cardLink = document.getElementById('map-card-link');
+            if (openBtn) openBtn.href = shareUrl;
+            if (cardLink) cardLink.href = shareUrl;
+
+            const embedWrapper = document.getElementById('map-embed-wrapper');
+            const defaultCard = document.getElementById('map-default-card');
+            const iframe = document.getElementById('custom-map-iframe');
+
+            const embedUrl = (shopSettings.mapEmbedUrl || '').trim();
+            if (embedUrl && /^https:\/\/(www\.)?google\.com\/maps\/embed/i.test(embedUrl)) {
+                iframe.src = embedUrl;
+                embedWrapper.classList.remove('hidden');
+                defaultCard.classList.add('hidden');
+            } else {
+                iframe.src = '';
+                embedWrapper.classList.add('hidden');
+                defaultCard.classList.remove('hidden');
+            }
+        }
+
+        window.openMapSettingsModal = function() {
+            if (!isAdminMode) {
+                window.handleAdminButtonClick();
+                return;
+            }
+            document.getElementById('map-share-url-input').value = shopSettings.mapShareUrl || '';
+            document.getElementById('map-embed-url-input').value = shopSettings.mapEmbedUrl || '';
+            const modal = document.getElementById('map-settings-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            lucide.createIcons();
+        };
+
+        window.closeMapSettingsModal = function() {
+            const modal = document.getElementById('map-settings-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        };
+
+        window.saveMapSettings = async function(event) {
+            event.preventDefault();
+            const mapShareUrl = document.getElementById('map-share-url-input').value.trim();
+            const mapEmbedUrl = document.getElementById('map-embed-url-input').value.trim();
+
+            if (mapEmbedUrl && !/^https:\/\/(www\.)?google\.com\/maps\/embed/i.test(mapEmbedUrl)) {
+                showToast('Embed URL অবশ্যই https://www.google.com/maps/embed দিয়ে শুরু হতে হবে।', 'error');
+                return;
+            }
+
+            shopSettings = { mapShareUrl, mapEmbedUrl };
+            saveLocalSettings();
+            applyMapSettingsUI();
+
+            if (db && currentUser && cloudReady) {
+                try {
+                    const settingsDoc = doc(db, 'artifacts', appId, 'public', 'data', 'rgh_settings', 'shop_config');
+                    await setDoc(settingsDoc, shopSettings, { merge: true });
+                } catch (err) {
+                    console.warn('Cloud map save fallback:', err);
+                }
+            }
+
+            closeMapSettingsModal();
+            showToast('Google Maps সেটিংস সেভ হয়েছে!', 'success');
+        };
+
+        // =====================================================================
+        // CATALOG RENDERING, CATEGORY & SEARCH FILTERING
+        // =====================================================================
+        window.setCategory = function(cat) {
+            currentCategory = cat;
+            document.querySelectorAll('.cat-btn').forEach(btn => {
+                if (btn.dataset.cat === cat) {
+                    btn.className = 'cat-btn active shrink-0 px-4 py-2.5 rounded-2xl text-sm font-bold transition-all bg-cyan-500 text-slate-950 shadow-md shadow-cyan-500/20 font-bangla';
+                } else {
+                    btn.className = 'cat-btn shrink-0 px-4 py-2.5 rounded-2xl text-sm font-semibold transition-all bg-slate-900 text-slate-300 hover:bg-slate-800 border border-slate-800 font-bangla';
+                }
+            });
+
+            const titleMap = {
+                'All': 'সব কালেকশন (All)',
+                'Mobile Skins': 'মোবাইল স্কিন (Mobile Skins)',
+                'Laptop Skins': 'ল্যাপটপ স্কিন (Laptop Skins)',
+                'Custom Stickers': 'কাস্টম স্টিকার (Custom Stickers)',
+                'Gadgets & Accessories': 'গ্যাজেট ও এক্সেসরিজ (Gadgets & Accessories)'
+            };
+            document.getElementById('current-category-title').textContent = titleMap[cat] || cat;
+            renderCatalog();
+        };
+
+        window.clearSearch = function() {
+            document.getElementById('search-input').value = '';
+            renderCatalog();
+        };
+
+        window.resetFilters = function() {
+            document.getElementById('search-input').value = '';
+            document.getElementById('finish-filter').value = 'all';
+            window.setCategory('All');
+        };
+
+        window.renderCatalog = function() {
+            const grid = document.getElementById('product-grid');
+            const emptyState = document.getElementById('empty-state');
+            const searchInput = document.getElementById('search-input');
+            const clearBtn = document.getElementById('clear-search-btn');
+            const finishFilter = document.getElementById('finish-filter').value;
+
+            const query = searchInput.value.trim().toLowerCase();
+            clearBtn.classList.toggle('hidden', query.length === 0);
+            document.getElementById('stat-total-items').textContent = products.length;
+
+            const filtered = products.filter(item => {
+                const matchCat = currentCategory === 'All' || item.category === currentCategory;
+                const matchFinish = finishFilter === 'all' || item.finish === finishFilter;
+                const matchSearch = !query ||
+                    (item.title && item.title.toLowerCase().includes(query)) ||
+                    (item.description && item.description.toLowerCase().includes(query)) ||
+                    (item.category && item.category.toLowerCase().includes(query)) ||
+                    (item.finish && item.finish.toLowerCase().includes(query));
+                return matchCat && matchFinish && matchSearch;
+            });
+
+            document.getElementById('visible-count-badge').textContent = filtered.length;
+
+            if (filtered.length === 0) {
+                grid.classList.add('hidden');
+                grid.classList.remove('grid');
+                emptyState.classList.remove('hidden');
+                lucide.createIcons();
+                return;
+            }
+
+            emptyState.classList.add('hidden');
+            grid.classList.remove('hidden');
+            grid.classList.add('grid');
+
+            grid.innerHTML = filtered.map(item => {
+                const fallbackImg = `https://placehold.co/600x600/0f172a/38bdf8?text=${encodeURIComponent(item.category || 'RGH')}`;
+                return `
+                <article class="group bg-slate-900/90 border border-slate-800/90 hover:border-cyan-500/50 rounded-3xl overflow-hidden flex flex-col transition-all duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-cyan-500/10">
+                    <div class="relative aspect-[4/3] bg-slate-950 overflow-hidden cursor-pointer" onclick="openDetailModal('${item.id}')">
+                        <img src="${item.image}" alt="${escapeHtml(item.title)}" onerror="this.src='${fallbackImg}'" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+
+                        <span class="absolute top-3 left-3 px-2.5 py-1 rounded-xl text-[11px] font-bold bg-slate-950/85 backdrop-blur-md text-cyan-400 border border-slate-700/80">
+                            ${escapeHtml(item.category)}
+                        </span>
+
+                        <span class="absolute bottom-3 left-3 px-2.5 py-1 rounded-lg text-[10px] font-semibold bg-slate-900/90 text-slate-300 border border-slate-700/60">
+                            ${escapeHtml(item.finish || 'Standard')}
+                        </span>
+
+                        ${isAdminMode ? `
+                        <div class="absolute top-3 right-3 flex items-center gap-1.5 z-10" onclick="event.stopPropagation()">
+                            <button onclick="openProductModal('${item.id}')" title="এডিট করুন" class="p-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 shadow-lg transition-transform active:scale-90">
+                                <i data-lucide="edit-3" class="w-4 h-4"></i>
+                            </button>
+                            <button onclick="confirmDeleteProduct('${item.id}')" title="ডিলিট করুন" class="p-2 rounded-xl bg-rose-600 hover:bg-rose-500 text-white shadow-lg transition-transform active:scale-90">
+                                <i data-lucide="trash-2" class="w-4 h-4"></i>
+                            </button>
+                        </div>
+                        ` : ''}
+                    </div>
+
+                    <div class="p-4 sm:p-5 flex-1 flex flex-col justify-between space-y-4">
+                        <div>
+                            <h3 onclick="openDetailModal('${item.id}')" class="text-base font-bold text-white group-hover:text-cyan-400 transition-colors line-clamp-2 cursor-pointer leading-snug">
+                                ${escapeHtml(item.title)}
+                            </h3>
+                            <p class="text-xs text-slate-400 mt-1.5 line-clamp-2 font-bangla leading-relaxed">
+                                ${escapeHtml(item.description || 'প্রিমিয়াম কোয়ালিটি কালেকশন - Rakib Gadget House (RGH)')}
+                            </p>
+                        </div>
+
+                        <div class="pt-3 border-t border-slate-800/80 flex items-center justify-between gap-2">
+                            <div>
+                                <span class="text-[11px] text-slate-400 block font-bangla">মূল্য</span>
+                                <span class="text-lg font-extrabold text-amber-400">৳ ${item.price}</span>
+                            </div>
+
+                            <div class="flex items-center gap-1.5">
+                                <button onclick="addToCart('${item.id}')" title="কার্টে যোগ করুন" class="p-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-cyan-400 border border-slate-700/80 transition-colors active:scale-95">
+                                    <i data-lucide="shopping-cart" class="w-4 h-4"></i>
+                                </button>
+                                <button onclick="orderSingleItem('${item.id}')" class="px-3.5 py-2.5 rounded-xl bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-xs font-extrabold text-slate-950 transition-all shadow-md shadow-cyan-500/20 flex items-center gap-1 font-bangla active:scale-95">
+                                    <span>অর্ডার করুন</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+                `;
+            }).join('');
+
+            lucide.createIcons();
+        };
+
+        // =====================================================================
+        // SHOPPING CART LOGIC
+        // =====================================================================
+        window.addToCart = function(productId) {
+            const product = products.find(p => p.id === productId);
+            if (!product) return;
+
+            const existing = cart.find(c => c.id === productId);
+            if (existing) {
+                existing.qty += 1;
+            } else {
+                cart.push({
+                    id: product.id,
+                    title: product.title,
+                    price: Number(product.price) || 0,
+                    image: product.image,
+                    category: product.category,
+                    qty: 1
+                });
+            }
+            updateCartUI();
+            showToast(`"${product.title}" কার্টে যোগ হয়েছে!`, 'success');
+        };
+
+        window.updateCartQty = function(productId, delta) {
+            const idx = cart.findIndex(c => c.id === productId);
+            if (idx === -1) return;
+            cart[idx].qty += delta;
+            if (cart[idx].qty <= 0) {
+                cart.splice(idx, 1);
+            }
+            updateCartUI();
+        };
+
+        function updateCartUI() {
+            const totalQty = cart.reduce((sum, item) => sum + item.qty, 0);
+            const subtotal = cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
+
+            document.getElementById('cart-badge-count').textContent = totalQty;
+            document.getElementById('floating-cart-count').textContent = totalQty;
+            document.getElementById('floating-cart-total').textContent = `৳${subtotal}`;
+            document.getElementById('cart-subtotal-amount').textContent = `৳ ${subtotal}`;
+
+            const floatingBtn = document.getElementById('floating-cart-btn');
+            if (totalQty > 0) {
+                floatingBtn.classList.remove('hidden');
+                floatingBtn.classList.add('flex');
+            } else {
+                floatingBtn.classList.add('hidden');
+                floatingBtn.classList.remove('flex');
+            }
+
+            const container = document.getElementById('cart-items-container');
+            const footer = document.getElementById('cart-footer');
+
+            if (cart.length === 0) {
+                footer.classList.add('hidden');
+                container.innerHTML = `
+                    <div class="text-center py-16 px-4">
+                        <div class="w-14 h-14 rounded-2xl bg-slate-800 text-slate-400 flex items-center justify-center mx-auto mb-3">
+                            <i data-lucide="shopping-bag" class="w-7 h-7"></i>
+                        </div>
+                        <p class="text-base font-bold text-white font-bangla">আপনার কার্ট এখন খালি</p>
+                        <p class="text-xs text-slate-400 mt-1 font-bangla">পছন্দের স্টিকার, স্কিন বা গ্যাজেট কার্টে যোগ করুন।</p>
+                    </div>
+                `;
+            } else {
+                footer.classList.remove('hidden');
+                container.innerHTML = cart.map(item => `
+                    <div class="flex items-center gap-3 p-3 rounded-2xl bg-slate-950/90 border border-slate-800">
+                        <img src="${item.image}" alt="${escapeHtml(item.title)}" class="w-16 h-16 rounded-xl object-cover bg-slate-900 shrink-0">
+                        <div class="flex-1 min-w-0">
+                            <h4 class="text-xs sm:text-sm font-bold text-white truncate">${escapeHtml(item.title)}</h4>
+                            <span class="text-xs text-amber-400 font-bold block mt-0.5">৳ ${item.price} × ${item.qty} = ৳ ${item.price * item.qty}</span>
+                            <div class="flex items-center gap-2 mt-2">
+                                <button onclick="updateCartQty('${item.id}', -1)" class="w-6 h-6 rounded-lg bg-slate-800 hover:bg-slate-700 text-white font-bold text-xs flex items-center justify-center">-</button>
+                                <span class="text-xs font-bold text-white px-1">${item.qty}</span>
+                                <button onclick="updateCartQty('${item.id}', 1)" class="w-6 h-6 rounded-lg bg-slate-800 hover:bg-slate-700 text-white font-bold text-xs flex items-center justify-center">+</button>
+                            </div>
+                        </div>
+                    </div>
+                `).join('');
+            }
+            lucide.createIcons();
+        }
+
+        window.openCartDrawer = function() {
+            updateCartUI();
+            const drawer = document.getElementById('cart-drawer');
+            drawer.classList.remove('hidden');
+            drawer.classList.add('flex');
+        };
+
+        window.closeCartDrawer = function() {
+            const drawer = document.getElementById('cart-drawer');
+            drawer.classList.add('hidden');
+            drawer.classList.remove('flex');
+        };
+
+        // =====================================================================
+        // CHECKOUT & PAYMENT SYSTEM (bKash / Nagad / Upay / COD)
+        // =====================================================================
+        window.orderSingleItem = function(productId) {
+            const product = products.find(p => p.id === productId);
+            if (!product) return;
+            checkoutItems = [{
+                id: product.id,
+                title: product.title,
+                price: Number(product.price) || 0,
+                qty: 1
+            }];
+            openCheckoutModal();
+        };
+
+        window.proceedToCheckoutFromCart = function() {
+            if (cart.length === 0) return;
+            checkoutItems = cart.map(item => ({ ...item }));
+            closeCartDrawer();
+            openCheckoutModal();
+        };
+
+        function openCheckoutModal() {
+            const summaryContainer = document.getElementById('checkout-summary-items');
+            summaryContainer.innerHTML = checkoutItems.map(item => `
+                <div class="flex items-center justify-between text-xs sm:text-sm">
+                    <span class="truncate pr-2">• ${escapeHtml(item.title)} (×${item.qty})</span>
+                    <span class="font-bold text-slate-200 shrink-0">৳ ${item.price * item.qty}</span>
+                </div>
+            `).join('');
+
+            updateCheckoutTotals();
+            handlePaymentMethodChange();
+
+            const modal = document.getElementById('checkout-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            lucide.createIcons();
+        }
+
+        window.closeCheckoutModal = function() {
+            const modal = document.getElementById('checkout-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        };
+
+        window.updateCheckoutTotals = function() {
+            const subtotal = checkoutItems.reduce((sum, item) => sum + (item.price * item.qty), 0);
+            const deliveryFee = parseInt(document.getElementById('delivery-zone').value, 10) || 50;
+            const grandTotal = subtotal + deliveryFee;
+
+            document.getElementById('checkout-items-subtotal').textContent = `৳ ${subtotal}`;
+            document.getElementById('checkout-delivery-fee').textContent = `৳ ${deliveryFee}`;
+            document.getElementById('checkout-grand-total').textContent = `৳ ${grandTotal}`;
+        };
+
+        window.handlePaymentMethodChange = function() {
+            const selected = document.querySelector('input[name="payment-method"]:checked').value;
+            const box = document.getElementById('mobile-payment-box');
+            const senderInput = document.getElementById('pay-sender-number');
+            const trxInput = document.getElementById('pay-trx-id');
+
+            if (selected === 'Cash on Delivery') {
+                box.classList.add('hidden');
+                senderInput.required = false;
+                trxInput.required = false;
+            } else {
+                box.classList.remove('hidden');
+                document.getElementById('selected-gateway-label').textContent = selected;
+                senderInput.required = true;
+                trxInput.required = true;
+            }
+        };
+
+        window.submitOrder = async function(event) {
+            event.preventDefault();
+
+            const name = document.getElementById('cust-name').value.trim();
+            const phone = document.getElementById('cust-phone').value.trim();
+            const zoneSelect = document.getElementById('delivery-zone');
+            const deliveryFee = parseInt(zoneSelect.value, 10) || 50;
+            const deliveryLabel = zoneSelect.options[zoneSelect.selectedIndex].text;
+            const deviceModel = document.getElementById('cust-device-model').value.trim();
+            const address = document.getElementById('cust-address').value.trim();
+            const paymentMethod = document.querySelector('input[name="payment-method"]:checked').value;
+            const senderNumber = document.getElementById('pay-sender-number').value.trim();
+            const trxId = document.getElementById('pay-trx-id').value.trim().toUpperCase();
+
+            const subtotal = checkoutItems.reduce((sum, item) => sum + (item.price * item.qty), 0);
+            const grandTotal = subtotal + deliveryFee;
+
+            const orderPayload = {
+                id: 'ord-' + Date.now(),
+                customerName: name,
+                customerPhone: phone,
+                deliveryZone: deliveryLabel,
+                deliveryFee,
+                deviceModel,
+                address,
+                paymentMethod,
+                senderNumber: paymentMethod === 'Cash on Delivery' ? 'N/A' : senderNumber,
+                trxId: paymentMethod === 'Cash on Delivery' ? 'COD' : trxId,
+                items: checkoutItems.map(i => ({ title: i.title, qty: i.qty, price: i.price })),
+                subtotal,
+                grandTotal,
+                status: 'Pending',
+                createdAt: Date.now()
+            };
+
+            const btn = document.getElementById('submit-order-btn');
+            btn.disabled = true;
+
+            try {
+                orders.unshift(orderPayload);
+                saveLocalOrders();
+                updateOrdersBadge();
+
+                if (db && currentUser && cloudReady) {
+                    const ordersCol = collection(db, 'artifacts', appId, 'public', 'data', 'rgh_orders');
+                    await addDoc(ordersCol, orderPayload);
+                }
+
+                if (cart.length > 0 && checkoutItems.length === cart.length) {
+                    cart = [];
+                    updateCartUI();
+                }
+
+                closeCheckoutModal();
+                showToast('অর্ডার সফলভাবে রেকর্ড হয়েছে! WhatsApp খুলছে...', 'success');
+
+                const itemsText = checkoutItems.map((i, idx) => `${idx + 1}. ${i.title} (x${i.qty}) - ৳${i.price * i.qty}`).join('\n');
+                const paymentDetailsText = paymentMethod === 'Cash on Delivery'
+                    ? `• Payment: Cash on Delivery (COD)`
+                    : `• Payment: ${paymentMethod} (To: ${PAYMENT_NUMBER})\n• Sender No: ${senderNumber}\n• TrxID: ${trxId}`;
+
+                const waMessage = `Assalamu Alaikum *${SHOP_NAME}*!\nNotun Order Confirm Korte Chai:\n\n*Customer Info:*\n• Name: ${name}\n• Phone: ${phone}\n• Address: ${address}${deviceModel ? `\n• Device Model: ${deviceModel}` : ''}\n\n*Order Items:*\n${itemsText}\n\n• Subtotal: ৳${subtotal}\n• Delivery: ৳${deliveryFee}\n• *Total Bill: ৳${grandTotal}*\n\n*Payment Details:*\n${paymentDetailsText}`;
+
+                const waUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(waMessage)}`;
+                window.open(waUrl, '_blank', 'noopener,noreferrer');
+            } catch (err) {
+                console.error('Order submit error:', err);
+                showToast('অর্ডার সেভ করতে সমস্যা হয়েছে।', 'error');
+            } finally {
+                btn.disabled = false;
+            }
+        };
+
+        // =====================================================================
+        // QUICK VIEW DETAIL MODAL
+        // =====================================================================
+        window.openDetailModal = function(id) {
+            const item = products.find(p => p.id === id);
+            if (!item) return;
+
+            const fallbackImg = `https://placehold.co/600x600/0f172a/38bdf8?text=${encodeURIComponent(item.category)}`;
+            document.getElementById('detail-category-badge').textContent = item.category;
+            const imgEl = document.getElementById('detail-image');
+            imgEl.src = item.image;
+            imgEl.onerror = () => { imgEl.src = fallbackImg; };
+
+            document.getElementById('detail-title').textContent = item.title;
+            document.getElementById('detail-price').textContent = `৳ ${item.price}`;
+            document.getElementById('detail-finish').textContent = item.finish || 'Standard';
+            document.getElementById('detail-description').textContent = item.description || `${SHOP_NAME} - প্রিমিয়াম কালেকশন।`;
+
+            document.getElementById('detail-add-cart-btn').onclick = () => {
+                window.addToCart(item.id);
+                window.closeDetailModal();
+            };
+
+            document.getElementById('detail-direct-order-btn').onclick = () => {
+                window.closeDetailModal();
+                window.orderSingleItem(item.id);
+            };
+
+            const waText = encodeURIComponent(`Assalamu Alaikum ${SHOP_NAME} (${DISPLAY_PHONE})! Ami ei product-ti somporke jante chai:\n• Name: ${item.title}\n• Price: ৳${item.price}`);
+            document.getElementById('detail-whatsapp-btn').href = `https://wa.me/${WHATSAPP_NUMBER}?text=${waText}`;
+
+            const modal = document.getElementById('detail-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            lucide.createIcons();
+        };
+
+        window.closeDetailModal = function() {
+            const modal = document.getElementById('detail-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        };
+
+        // =====================================================================
+        // ADMIN AUTH, PRODUCT UPLOAD/EDIT/DELETE & JSON BACKUP
+        // =====================================================================
+        window.handleAdminButtonClick = function() {
+            if (isAdminMode) {
+                window.logoutAdmin();
+            } else {
+                document.getElementById('admin-pin-input').value = '';
+                const modal = document.getElementById('admin-pin-modal');
+                modal.classList.remove('hidden');
+                modal.classList.add('flex');
+                setTimeout(() => document.getElementById('admin-pin-input').focus(), 100);
+            }
+        };
+
+        window.closeAdminPinModal = function() {
+            const modal = document.getElementById('admin-pin-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        };
+
+        window.verifyAdminPin = function(event) {
+            event.preventDefault();
+            const entered = document.getElementById('admin-pin-input').value.trim();
+            if (entered === ADMIN_PIN) {
+                isAdminMode = true;
+                closeAdminPinModal();
+                updateAdminUIState();
+                showToast('এডমিন মোড চালু হয়েছে!', 'success');
+            } else {
+                showToast('ভুল পিন দিয়েছেন! সঠিক পিন: 1234', 'error');
+            }
+        };
+
+        window.logoutAdmin = function() {
+            isAdminMode = false;
+            updateAdminUIState();
+            showToast('এডমিন মোড লক করা হয়েছে।', 'info');
+        };
+
+        function updateAdminUIState() {
+            const btn = document.getElementById('admin-toggle-btn');
+            const icon = document.getElementById('admin-icon');
+            const label = document.getElementById('admin-label');
+            const toolbar = document.getElementById('admin-toolbar');
+            const uploadBtn = document.getElementById('admin-upload-btn');
+            const ordersBtn = document.getElementById('admin-orders-btn');
+            const editMapBtn = document.getElementById('edit-map-link-btn');
+
+            if (isAdminMode) {
+                btn.classList.add('bg-amber-500/20', 'text-amber-300', 'border-amber-500/40');
+                icon.setAttribute('data-lucide', 'unlock');
+                label.textContent = 'এডমিন চালু';
+                toolbar.classList.remove('hidden');
+                uploadBtn.classList.remove('hidden');
+                uploadBtn.classList.add('flex');
+                ordersBtn.classList.remove('hidden');
+                ordersBtn.classList.add('flex');
+                if (editMapBtn) {
+                    editMapBtn.classList.remove('hidden');
+                    editMapBtn.classList.add('inline-flex');
+                }
+            } else {
+                btn.classList.remove('bg-amber-500/20', 'text-amber-300', 'border-amber-500/40');
+                icon.setAttribute('data-lucide', 'lock');
+                label.textContent = 'এডমিন লগইন';
+                toolbar.classList.add('hidden');
+                uploadBtn.classList.add('hidden');
+                uploadBtn.classList.remove('flex');
+                ordersBtn.classList.add('hidden');
+                ordersBtn.classList.remove('flex');
+                if (editMapBtn) {
+                    editMapBtn.classList.add('hidden');
+                    editMapBtn.classList.remove('inline-flex');
+                }
+            }
+            renderCatalog();
+        }
+
+        window.openProductModal = function(editId = null) {
+            if (!isAdminMode) {
+                window.handleAdminButtonClick();
+                return;
+            }
+            const form = document.getElementById('product-form');
+            form.reset();
+            uploadedImageDataUrl = '';
+            document.getElementById('edit-product-id').value = '';
+
+            const modalTitle = document.getElementById('form-modal-title');
+            const previewImg = document.getElementById('form-image-preview');
+
+            if (editId) {
+                const item = products.find(p => p.id === editId);
+                if (item) {
+                    modalTitle.textContent = 'প্রোডাক্ট তথ্য এডিট করুন';
+                    document.getElementById('edit-product-id').value = item.id;
+                    document.getElementById('prod-title').value = item.title;
+                    document.getElementById('prod-category').value = item.category;
+                    document.getElementById('prod-price').value = item.price;
+                    document.getElementById('prod-finish').value = item.finish || 'Matte';
+                    document.getElementById('prod-desc').value = item.description || '';
+                    uploadedImageDataUrl = item.image;
+                    previewImg.src = item.image;
+                    if (item.image && item.image.startsWith('http')) {
+                        document.getElementById('image-url-input').value = item.image;
+                    }
+                }
+            } else {
+                modalTitle.textContent = 'নতুন স্টিকার / প্রোডাক্ট আপলোড করুন';
+                previewImg.src = 'https://placehold.co/400x400/0f172a/38bdf8?text=Upload+Photo';
+            }
+
+            const modal = document.getElementById('product-form-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            lucide.createIcons();
+        };
+
+        window.closeProductModal = function() {
+            const modal = document.getElementById('product-form-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        };
+
+        // Compress uploaded image via canvas for fast storage
+        window.handleImageFileUpload = function(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                const img = new Image();
+                img.onload = function() {
+                    const canvas = document.createElement('canvas');
+                    const MAX_DIM = 720;
+                    let width = img.width;
+                    let height = img.height;
+
+                    if (width > height && width > MAX_DIM) {
+                        height *= MAX_DIM / width;
+                        width = MAX_DIM;
+                    } else if (height > MAX_DIM) {
+                        width *= MAX_DIM / height;
+                        height = MAX_DIM;
+                    }
+
+                    canvas.width = width;
+                    canvas.height = height;
+                    const ctx = canvas.getContext('2d');
+                    ctx.drawImage(img, 0, 0, width, height);
+
+                    uploadedImageDataUrl = canvas.toDataURL('image/jpeg', 0.78);
+                    document.getElementById('form-image-preview').src = uploadedImageDataUrl;
+                    document.getElementById('image-url-input').value = '';
+                    showToast('ছবি অপ্টিমাইজ ও প্রস্তুত হয়েছে!', 'success');
+                };
+                img.src = e.target.result;
+            };
+            reader.readAsDataURL(file);
+        };
+
+        window.handleImageUrlInput = function(url) {
+            const trimmed = url.trim();
+            if (trimmed) {
+                uploadedImageDataUrl = trimmed;
+                document.getElementById('form-image-preview').src = trimmed;
+            }
+        };
+
+        window.saveProduct = async function(event) {
+            event.preventDefault();
+
+            const editId = document.getElementById('edit-product-id').value;
+            const title = document.getElementById('prod-title').value.trim();
+            const category = document.getElementById('prod-category').value;
+            const price = parseInt(document.getElementById('prod-price').value, 10) || 0;
+            const finish = document.getElementById('prod-finish').value;
+            const description = document.getElementById('prod-desc').value.trim();
+            const finalImage = uploadedImageDataUrl || `https://placehold.co/600x600/0f172a/38bdf8?text=${encodeURIComponent(title)}`;
+
+            const submitBtn = document.getElementById('save-product-submit-btn');
+            submitBtn.disabled = true;
+            submitBtn.textContent = 'সেভ হচ্ছে...';
+
+            try {
+                if (editId) {
+                    const idx = products.findIndex(p => p.id === editId);
+                    if (idx !== -1) {
+                        products[idx] = { ...products[idx], title, category, price, finish, description, image: finalImage };
+                        saveLocalProducts();
+                        renderCatalog();
+                    }
+                    if (db && currentUser && cloudReady) {
+                        const docRef = doc(db, 'artifacts', appId, 'public', 'data', 'rgh_products', editId);
+                        await updateDoc(docRef, { title, category, price, finish, description, image: finalImage });
+                    }
+                    showToast('প্রোডাক্ট আপডেট হয়েছে!', 'success');
+                } else {
+                    const newId = 'rgh-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6);
+                    const newProd = {
+                        id: newId,
+                        title,
+                        category,
+                        price,
+                        finish,
+                        description,
+                        image: finalImage,
+                        createdAt: Date.now()
+                    };
+                    products.unshift(newProd);
+                    saveLocalProducts();
+                    renderCatalog();
+
+                    if (db && currentUser && cloudReady) {
+                        const { id, ...cloudPayload } = newProd;
+                        await setDoc(doc(db, 'artifacts', appId, 'public', 'data', 'rgh_products', newId), cloudPayload);
+                    }
+                    showToast('নতুন প্রোডাক্ট যোগ হয়েছে!', 'success');
+                }
+                closeProductModal();
+            } catch (err) {
+                console.error('Save product error:', err);
+                showToast('সংরক্ষণে সমস্যা হয়েছে, আবার চেষ্টা করুন।', 'error');
+            } finally {
+                submitBtn.disabled = false;
+                submitBtn.textContent = 'সংরক্ষণ করুন';
+            }
+        };
+
+        window.confirmDeleteProduct = function(id) {
+            const item = products.find(p => p.id === id);
+            if (!item) return;
+
+            openConfirmModal(
+                'প্রোডাক্ট ডিলিট করবেন?',
+                `"${item.title}" তালিকা থেকে মুছে ফেলা হবে।`,
+                async () => {
+                    products = products.filter(p => p.id !== id);
+                    saveLocalProducts();
+                    renderCatalog();
+
+                    if (db && currentUser && cloudReady) {
+                        try {
+                            await deleteDoc(doc(db, 'artifacts', appId, 'public', 'data', 'rgh_products', id));
+                        } catch (err) {
+                            console.warn('Cloud delete warning:', err);
+                        }
+                    }
+                    showToast('প্রোডাক্ট ডিলিট করা হয়েছে।', 'info');
+                }
+            );
+        };
+
+        // Export & Import JSON Backup
+        window.exportBackupJson = function() {
+            const backupData = {
+                shop: SHOP_NAME,
+                address: SHOP_ADDRESS,
+                whatsapp: WHATSAPP_NUMBER,
+                paymentNumber: PAYMENT_NUMBER,
+                exportedAt: new Date().toISOString(),
+                products,
+                orders,
+                shopSettings
+            };
+            const blob = new Blob([JSON.stringify(backupData, null, 2)], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `rgh-catalog-backup-${new Date().toISOString().slice(0, 10)}.json`;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+            showToast('JSON ব্যাকআপ ফাইল ডাউনলোড হয়েছে!', 'success');
+        };
+
+        window.importBackupJson = function(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+
+            const reader = new FileReader();
+            reader.onload = async function(e) {
+                try {
+                    const parsed = JSON.parse(e.target.result);
+                    if (!Array.isArray(parsed.products)) {
+                        throw new Error('Invalid backup structure');
+                    }
+
+                    products = parsed.products.map((p, idx) => ({
+                        id: p.id || ('rgh-imp-' + Date.now() + '-' + idx),
+                        title: p.title || 'Untitled Item',
+                        category: p.category || 'Custom Stickers',
+                        price: Number(p.price) || 0,
+                        finish: p.finish || 'Matte',
+                        image: p.image || `https://placehold.co/600x600/0f172a/38bdf8?text=${encodeURIComponent(p.title || 'RGH')}`,
+                        description: p.description || '',
+                        createdAt: p.createdAt || (Date.now() - idx * 1000)
+                    }));
+                    products.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+                    saveLocalProducts();
+
+                    if (Array.isArray(parsed.orders)) {
+                        orders = parsed.orders;
+                        saveLocalOrders();
+                        updateOrdersBadge();
+                    }
+
+                    if (parsed.shopSettings && typeof parsed.shopSettings === 'object') {
+                        shopSettings = {
+                            mapShareUrl: parsed.shopSettings.mapShareUrl || '',
+                            mapEmbedUrl: parsed.shopSettings.mapEmbedUrl || ''
+                        };
+                        saveLocalSettings();
+                        applyMapSettingsUI();
+                    }
+
+                    renderCatalog();
+
+                    if (db && currentUser && cloudReady) {
+                        const productsCol = collection(db, 'artifacts', appId, 'public', 'data', 'rgh_products');
+                        for (const item of products) {
+                            const { id, ...rest } = item;
+                            await setDoc(doc(productsCol, id), rest, { merge: true });
+                        }
+                    }
+
+                    showToast(`JSON ব্যাকআপ সফলভাবে ইমপোর্ট হয়েছে (${products.length}টি প্রোডাক্ট)!`, 'success');
+                } catch (err) {
+                    console.error('Import error:', err);
+                    showToast('সঠিক JSON ব্যাকআপ ফাইল নির্বাচন করুন।', 'error');
+                } finally {
+                    event.target.value = '';
+                }
+            };
+            reader.readAsText(file);
+        };
+
+        // =====================================================================
+        // ADMIN ORDERS VIEWER
+        // =====================================================================
+        window.openOrdersModal = function() {
+            renderOrdersList();
+            const modal = document.getElementById('orders-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            lucide.createIcons();
+        };
+
+        window.closeOrdersModal = function() {
+            const modal = document.getElementById('orders-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        };
+
+        function renderOrdersList() {
+            const container = document.getElementById('orders-list-container');
+            if (orders.length === 0) {
+                container.innerHTML = `
+                    <div class="text-center py-12 text-slate-400 font-bangla">
+                        এখনো কোনো অর্ডার রেকর্ড করা হয়নি।
+                    </div>
+                `;
+                return;
+            }
+
+            container.innerHTML = orders.map(order => {
+                const dateStr = order.createdAt ? new Date(order.createdAt).toLocaleString('bn-BD') : '';
+                const itemsHtml = (order.items || []).map(i => `<li>• ${escapeHtml(i.title)} (×${i.qty}) — ৳${i.price * i.qty}</li>`).join('');
+                return `
+                    <div class="p-4 sm:p-5 rounded-2xl bg-slate-950/90 border border-slate-800 space-y-3">
+                        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-2.5">
+                            <div>
+                                <span class="font-bold text-white text-base font-bangla">${escapeHtml(order.customerName)}</span>
+                                <span class="text-xs text-cyan-400 ml-2 font-mono">${escapeHtml(order.customerPhone)}</span>
+                                <span class="block text-[11px] text-slate-500 mt-0.5">${dateStr}</span>
+                            </div>
+                            <div class="text-right">
+                                <span class="px-2.5 py-1 rounded-lg text-xs font-extrabold bg-amber-400/15 text-amber-300 border border-amber-400/30">
+                                    মোট: ৳ ${order.grandTotal}
+                                </span>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs font-bangla">
+                            <div class="space-y-1 text-slate-300">
+                                <p><strong class="text-slate-400">ঠিকানা:</strong> ${escapeHtml(order.address)}</p>
+                                <p><strong class="text-slate-400">এলাকা:</strong> ${escapeHtml(order.deliveryZone)}</p>
+                                ${order.deviceModel ? `<p><strong class="text-slate-400">ডিভাইস মডেল:</strong> ${escapeHtml(order.deviceModel)}</p>` : ''}
+                            </div>
+                            <div class="space-y-1 text-slate-300 bg-slate-900/90 p-3 rounded-xl border border-slate-800">
+                                <p><strong class="text-cyan-400">পেমেন্ট:</strong> ${escapeHtml(order.paymentMethod)}</p>
+                                ${order.paymentMethod !== 'Cash on Delivery' ? `
+                                    <p><strong class="text-slate-400">Sender No:</strong> <span class="font-mono">${escapeHtml(order.senderNumber)}</span></p>
+                                    <p><strong class="text-slate-400">TrxID:</strong> <span class="font-mono text-emerald-400 font-bold">${escapeHtml(order.trxId)}</span></p>
+                                ` : ''}
+                            </div>
+                        </div>
+
+                        <div class="text-xs text-slate-300 font-bangla">
+                            <strong class="text-slate-400 block mb-1">অর্ডারকৃত প্রোডাক্ট:</strong>
+                            <ul class="space-y-0.5 pl-1">${itemsHtml}</ul>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        // =====================================================================
+        // UTILITY HELPERS (CLIPBOARD, CONFIRM, TOAST)
+        // =====================================================================
+        window.copyText = function(text, msg = 'কপি হয়েছে!') {
+            const tempInput = document.createElement('input');
+            tempInput.value = text;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            document.execCommand('copy');
+            document.body.removeChild(tempInput);
+            showToast(msg, 'success');
+        };
+
+        function openConfirmModal(title, message, onConfirm) {
+            document.getElementById('confirm-title').textContent = title;
+            document.getElementById('confirm-message').textContent = message;
+            confirmCallback = onConfirm;
+            const modal = document.getElementById('confirm-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            lucide.createIcons();
+        }
+
+        window.closeConfirmModal = function() {
+            const modal = document.getElementById('confirm-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+            confirmCallback = null;
+        };
+
+        document.getElementById('confirm-yes-btn').addEventListener('click', () => {
+            if (typeof confirmCallback === 'function') {
+                confirmCallback();
+            }
+            window.closeConfirmModal();
+        });
+
+        function showToast(message, type = 'info') {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            const colors = {
+                success: 'bg-emerald-950/95 border-emerald-500/50 text-emerald-200',
+                error: 'bg-rose-950/95 border-rose-500/50 text-rose-200',
+                info: 'bg-slate-900/95 border-cyan-500/50 text-cyan-200'
+            };
+            toast.className = `pointer-events-auto px-4 py-3 rounded-2xl border shadow-2xl backdrop-blur-md text-xs sm:text-sm font-bangla flex items-center gap-2.5 transition-all duration-300 ${colors[type] || colors.info}`;
+            toast.innerHTML = `<span>${escapeHtml(message)}</span>`;
+            container.appendChild(toast);
+            setTimeout(() => {
+                toast.style.opacity = '0';
+                toast.style.transform = 'translateY(10px)';
+                setTimeout(() => toast.remove(), 300);
+            }, 3200);
+        }
+
+        function escapeHtml(str) {
+            if (!str) return '';
+            return String(str)
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#039;');
+        }
+
+        // Start Storefront
+        window.addEventListener('DOMContentLoaded', initApp);
+    </script>
+</body>
+</html>
